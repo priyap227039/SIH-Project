@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralTechies - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All your existing CSS remains the same */
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5f5;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --text: #333;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: var(--text);
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+            background-size: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .login-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            margin-left: 1rem;
+        }
+
+        .language-selector {
+            display: flex;
+            margin-left: 1rem;
+        }
+
+        .language-selector button {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            margin: 0 0.2rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .language-selector button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .language-selector button:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        /* Registration specific styles */
+        .form-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .form-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .form-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .student-fields,
+        .teacher-fields {
+            display: none;
+        }
+
+        .student-fields.active,
+        .teacher-fields.active {
+            display: block;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Login page specific styles */
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+        }
+
+        .remember-me input {
+            margin-right: 0.5rem;
+        }
+
+        .forgot-password {
+            color: var(--primary);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 1.5rem 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .divider span {
+            padding: 0 1rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .social-login {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            color: var(--dark);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .login-options {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RuralTechies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'APP:welcome' %}" >Home</a></li>
+                <li><a href="{% url 'APP:register' %}" class="login-btn">Register</a></li>
+                <li>
+                    <div class="language-selector">
+                        <button class="active" data-lang="en">EN</button>
+                        <button data-lang="hi">HI</button>
+                        <button data-lang="pa">PA</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Login Page -->
+        <div id="login-page">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center" data-translate="login_title">Login to Your Account</h2>
+                    <p class="text-center mb-2" data-translate="login_subtitle">Welcome back! Please enter your details
+                    </p>
+
+                    <form id="login-form" action="{% url 'APP:login' %}" method="post">
+                        {% csrf_token %}
+                        {% if loginError %}
+                        <p><b style="color: red;">{{loginError}}</b></p>
+                        {% endif %}
+                        <div class="form-group">
+                            <label for="login-username" data-translate="username_label">Email</label>
+                            <input type="text" name="email" id="login-username" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password" data-translate="password_label">Password</label>
+                            <input type="password" name="password" id="login-password" required>
+                        </div>
+
+                        <div class="login-options">
+                            <div class="remember-me">
+                                <input type="checkbox" id="remember-me">
+                                <label for="remember-me" data-translate="remember_me">Remember me</label>
+                            </div>
+                            <a href="#" class="forgot-password" data-translate="forgot_password">Forgot password?</a>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block mt-2"
+                            data-translate="login_button">Login</button>
+                    </form>
+
+                    <div class="divider">
+                        <span data-translate="or_login_with">Or login with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <a href="#" class="social-btn"><i class="fab fa-google"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                    </div>
+
+                    <p class="text-center mt-2">
+                        <span data-translate="no_account">Don't have an account?</span>
+                        <a href="{% url 'APP:register' %}" data-translate="register_here">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page (hidden by default) -->
+        <div id="register-page" class="hide">
+            <!-- Your existing registration form code goes here -->
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p data-translate="footer_desc">Digital learning platform for rural students with offline access and
+                        multilingual support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="quick_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-translate="home">Home</a></li>
+                        <li><a href="#" data-translate="about_us">About Us</a></li>
+                        <li><a href="#" data-translate="courses">Courses</a></li>
+                        <li><a href="#" data-translate="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="contact_us">Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations - adding new translations for login page
+        const translations = {
+            en: {
+                "login_title": "Login to Your Account",
+                "login_subtitle": "Welcome back! Please enter your details",
+                "username_label": "Username or Email",
+                "password_label": "Password",
+                "remember_me": "Remember me",
+                "forgot_password": "Forgot password?",
+                "login_button": "Login",
+                "or_login_with": "Or login with",
+                "no_account": "Don't have an account?",
+                "register_here": "Register here",
+                // ... (your existing translations)
+            },
+            hi: {
+                "login_title": "अपने खाते में लॉगिन करें",
+                "login_subtitle": "वापसी पर स्वागत है! कृपया अपना विवरण दर्ज करें",
+                "username_label": "उपयोगकर्ता नाम या ईमेल",
+                "password_label": "पासवर्ड",
+                "remember_me": "मुझे याद रखें",
+                "forgot_password": "पासवर्ड भूल गए?",
+                "login_button": "लॉगिन",
+                "or_login_with": "या इसके साथ लॉगिन करें",
+                "no_account": "खाता नहीं है?",
+                "register_here": "यहां रजिस्टर करें",
+                // ... (your existing translations)
+            },
+            pa: {
+                "login_title": "ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਲੌਗਇਨ ਕਰੋ",
+                "login_subtitle": "ਵਾਪਸੀ 'ਤੇ ਸਵਾਗਤ ਹੈ! ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਵੇਰਵਾ ਦਰਜ ਕਰੋ",
+                "username_label": "ਯੂਜ਼ਰਨੇਮ ਜਾਂ ਈਮੇਲ",
+                "password_label": "ਪਾਸਵਰਡ",
+                "remember_me": "ਮੈਨੂੰ ਯਾਦ ਰੱਖੋ",
+                "forgot_password": "ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?",
+                "login_button": "ਲੌਗਇਨ",
+                "or_login_with": "ਜਾਂ ਇਸ ਨਾਲ ਲੌਗਇਨ ਕਰੋ",
+                "no_account": "ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਹੈ?",
+                "register_here": "ਇੱਥੇ ਰਜਿਸਟਰ ਕਰੋ",
+                // ... (your existing translations)
+            }
+        };
+
+        // Set active language
+        const userLanguage = localStorage.getItem('userLanguage') || 'en';
+        setActiveLanguageButton(userLanguage);
+        applyTranslations(userLanguage);
+
+        // Set active language button in navbar
+        function setActiveLanguageButton(lang) {
+            document.querySelectorAll('.language-selector button').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Apply translations to the page
+        function applyTranslations(lang) {
+            const translation = translations[lang];
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translation[key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'SELECT') {
+                        if (element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', translation[key]);
+                        } else if (element.type !== 'submit') {
+                            // Don't change the value for submit buttons
+                            element.value = translation[key];
+                        }
+                    } else {
+                        element.textContent = translation[key];
+                    }
+                }
+            });
+        }
+
+        // Navbar language selector
+        document.querySelectorAll('.language-selector button').forEach(button => {
+            button.addEventListener('click', function () {
+                const lang = this.getAttribute('data-lang');
+                localStorage.setItem('userLanguage', lang);
+                setActiveLanguageButton(lang);
+                applyTranslations(lang);
+            });
+        });
+    </script>
+</body>
+
+</html>

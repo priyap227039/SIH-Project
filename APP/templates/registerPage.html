@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralTechies - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* All your existing CSS remains the same */
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5f5;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --text: #333;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: var(--text);
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+            background-size: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .login-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            margin-left: 1rem;
+        }
+
+        .language-selector {
+            display: flex;
+            margin-left: 1rem;
+        }
+
+        .language-selector button {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            margin: 0 0.2rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .language-selector button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .language-selector button:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        /* Registration specific styles */
+        .form-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .form-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .form-tab.active {
+            border-bottom-color: var(--primary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .student-fields,
+        .teacher-fields {
+            display: none;
+        }
+
+        .student-fields.active,
+        .teacher-fields.active {
+            display: block;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RuralTechies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'APP:welcome' %}">Home</a></li>
+                <li><a href="{% url 'APP:login' %}" class="login-btn">Login</a></li>
+                <li>
+                    <div class="language-selector">
+                        <button class="active" data-lang="en">EN</button>
+                        <button data-lang="hi">HI</button>
+                        <button data-lang="pa">PA</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div id="register-page">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center" data-translate="register_title">Create Your Account</h2>
+
+                    <div class="form-tabs">
+                        <div class="form-tab active" data-target="student-fields" data-translate="student_role">Student
+                        </div>
+                        <div class="form-tab" data-target="teacher-fields" data-translate="teacher_role">Teacher</div>
+                    </div>
+
+                    <form id="register-form" action="{% url 'APP:register' %}" method="post">
+                        {% csrf_token %}
+                        {% if userStatus %}
+                        <p><b style="color: red;">{{userStatus}}</b></p>
+                        {% endif %}
+                        <!-- Common fields for all user types -->
+                        <div class="form-group">
+                            <select name="role">
+                                <option value="" data-translate="select_role">Select Role</option>
+                                <option value="Student">Student</option>
+                                <option value="Teacher">Teacher</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="full-name" data-translate="full_name">Full Name</label>
+                                <input type="text" id="full-name" name="name">
+                            </div>
+                            <div class="form-group">
+                                <label for="mobile" data-translate="mobile_number">Mobile Number</label>
+                                <input type="tel" id="mobile" name="mobile">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" data-translate="email_label">Email Address</label>
+                            <input type="email" name="email" id="email">
+                            <p class="form-note" data-translate="email_note">Optional, but recommended for account
+                                recovery</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="content-language">Language</label>
+                            <select id="content-language" name="language" required>
+                                <option value="English">English</option>
+                                <option value="Hindi">Hindi</option>
+                                <option value="Punjabi">Punjabi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="password" data-translate="password_label">Password</label>
+                                <input type="password" name="password" id="password">
+                            </div>
+                            <div class="form-group">
+                                <label for="confirm-password" data-translate="confirm_password">Confirm Password</label>
+                                <input type="password" name="conPassword" id="confirm-password">
+                            </div>
+                        </div>
+
+                        <!-- Student-specific fields -->
+                        <div id="student-fields" class="student-fields active">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="father-name" data-translate="father_name">Father's Name</label>
+                                    <input type="text" name="fatherName" id="father-name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="father-mobile" data-translate="father_mobile">Father's Mobile</label>
+                                    <input type="tel" name="fatherMobile" id="father-mobile">
+                                </div>
+                            </div>
+
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="gender" data-translate="gender">Gender</label>
+                                    <select name="gender" id="gender">
+                                        <option value="" data-translate="select_gender">Select Gender</option>
+                                        <option value="male" data-translate="male">Male</option>
+                                        <option value="female" data-translate="female">Female</option>
+                                        <option value="other" data-translate="other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="grade" data-translate="grade">Grade/Class</label>
+                                <select name="class" id="grade">
+                                    <option value="" data-translate="select_grade">Select Grade</option>
+                                    <option value="1">Class 1</option>
+                                    <option value="2">Class 2</option>
+                                    <option value="3">Class 3</option>
+                                    <option value="4">Class 4</option>
+                                    <option value="5">Class 5</option>
+                                    <option value="6">Class 6</option>
+                                    <option value="7">Class 7</option>
+                                    <option value="8">Class 8</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10">Class 10</option>
+                                    <option value="11">Class 11</option>
+                                    <option value="12">Class 12</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Teacher-specific fields -->
+                        <div id="teacher-fields" class="teacher-fields">
+
+                            <div class="form-group">
+                                <label for="subject" data-translate="subject">Primary Subject</label>
+                                <input type="text" name="priSubject" id="subject">
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block mt-2"
+                            data-translate="register_button">Register</button>
+                    </form>
+
+                    <p class="text-center mt-2">
+                        <span data-translate="have_account">Already have an account?</span>
+                        <a href="{% url 'APP:login' %}" onclick="showPage('login-page')"
+                            data-translate="login_here">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p data-translate="footer_desc">Digital learning platform for rural students with offline access and
+                        multilingual support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="quick_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-translate="home">Home</a></li>
+                        <li><a href="#" data-translate="about_us">About Us</a></li>
+                        <li><a href="#" data-translate="courses">Courses</a></li>
+                        <li><a href="#" data-translate="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="contact_us">Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations - adding new translations for registration page
+        const translations = {
+            en: {
+                "register_title": "Create Your Account",
+                "full_name": "Full Name",
+                "mobile_number": "Mobile Number",
+                "email_label": "Email Address",
+                "email_note": "Optional, but recommended for account recovery",
+                "password_label": "Password",
+                "confirm_password": "Confirm Password",
+                "father_name": "Father's Name",
+                "father_mobile": "Father's Mobile",
+                "mother_name": "Mother's Name",
+                "mother_mobile": "Mother's Mobile",
+                "dob": "Date of Birth",
+                "gender": "Gender",
+                "select_gender": "Select Gender",
+                "male": "Male",
+                "female": "Female",
+                "other": "Other",
+                "student_id": "Student ID (if any)",
+                "grade": "Grade/Class",
+                "select_grade": "Select Grade",
+                "teacher_id": "Teacher ID (if any)",
+                "qualification": "Highest Qualification",
+                "subject": "Primary Subject",
+                "school_name": "School Name",
+                "experience": "Years of Experience",
+                "register_button": "Register",
+                "have_account": "Already have an account?",
+                "login_here": "Login here",
+                "student_role": "Student",
+                "teacher_role": "Teacher",
+                "footer_desc": "Digital learning platform for rural students with offline access and multilingual support.",
+                "quick_links": "Quick Links",
+                "home": "Home",
+                "about_us": "About Us",
+                "courses": "Courses",
+                "contact": "Contact",
+                "contact_us": "Contact Us"
+            },
+            hi: {
+                "register_title": "अपना खाता बनाएं",
+                "full_name": "पूरा नाम",
+                "mobile_number": "मोबाइल नंबर",
+                "email_label": "ईमेल पता",
+                "email_note": "वैकल्पिक, लेकिन खाता पुनर्प्राप्ति के लिए अनुशंसित",
+                "password_label": "पासवर्ड",
+                "confirm_password": "पासवर्ड की पुष्टि करें",
+                "father_name": "पिता का नाम",
+                "father_mobile": "पिता का मोबाइल",
+                "mother_name": "माता का नाम",
+                "mother_mobile": "माता का मोबाइल",
+                "dob": "जन्म तिथि",
+                "gender": "लिंग",
+                "select_gender": "लिंग चुनें",
+                "male": "पुरुष",
+                "female": "महिला",
+                "other": "अन्य",
+                "student_id": "छात्र आईडी (यदि कोई हो)",
+                "grade": "कक्षा",
+                "select_grade": "कक्षा चुनें",
+                "teacher_id": "शिक्षक आईडी (यदि कोई हो)",
+                "qualification": "उच्चतम योग्यता",
+                "subject": "मुख्य विषय",
+                "school_name": "स्कूल का नाम",
+                "experience": "वर्षों का अनुभव",
+                "register_button": "रजिस्टर करें",
+                "have_account": "क्या आपके पास पहले से एक खाता है?",
+                "login_here": "यहां लॉगिन करें",
+                "student_role": "छात्र",
+                "teacher_role": "शिक्षक",
+                "footer_desc": "ऑफलाइन एक्सेस और बहुभाषी समर्थन के साथ ग्रामीण छात्रों के लिए डिजिटल लर्निंग प्लेटफॉर्म।",
+                "quick_links": "त्वरित लिंक",
+                "home": "होम",
+                "about_us": "हमारे बारे में",
+                "courses": "पाठ्यक्रम",
+                "contact": "संपर्क करें",
+                "contact_us": "संपर्क करें"
+            },
+            pa: {
+                "register_title": "ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ",
+                "full_name": "ਪੂਰਾ ਨਾਮ",
+                "mobile_number": "ਮੋਬਾਈਲ ਨੰਬਰ",
+                "email_label": "ਈਮੇਲ ਪਤਾ",
+                "email_note": "ਵਿਕਲਪਿਕ, ਪਰ ਖਾਤਾ ਪੁਨਰ ਪ੍ਰਾਪਤੀ ਲਈ ਸਿਫਾਰਿਸ਼ ਕੀਤੀ ਗਈ",
+                "password_label": "ਪਾਸਵਰਡ",
+                "confirm_password": "ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ ਕਰੋ",
+                "father_name": "ਪਿਤਾ ਦਾ ਨਾਮ",
+                "father_mobile": "ਪਿਤਾ ਦਾ ਮੋਬਾਈਲ",
+                "mother_name": "ਮਾਤਾ ਦਾ ਨਾਮ",
+                "mother_mobile": "ਮਾਤਾ ਦਾ ਮੋਬਾਈਲ",
+                "dob": "ਜਨਮ ਤਾਰੀਖ",
+                "gender": "ਲਿੰਗ",
+                "select_gender": "ਲਿੰਗ ਚੁਣੋ",
+                "male": "ਮਰਦ",
+                "female": "ਔਰਤ",
+                "other": "ਹੋਰ",
+                "student_id": "ਵਿਦਿਆਰਥੀ ਆਈਡੀ (ਜੇ ਕੋਈ ਹੈ)",
+                "grade": "ਗ੍ਰੇਡ/ਕਲਾਸ",
+                "select_grade": "ਗ੍ਰੇਡ ਚੁਣੋ",
+                "teacher_id": "ਅਧਿਆਪਕ ਆਈਡੀ (ਜੇ ਕੋਈ ਹੈ)",
+                "qualification": "ਉੱਚ ਕੁਆਲੀਫਿਕੇਸ਼ਨ",
+                "subject": "ਪ੍ਰਾਇਮਰੀ ਵਿਸ਼ਾ",
+                "school_name": "ਸਕੂਲ ਦਾ ਨਾਮ",
+                "experience": "ਅਨੁਭਵ ਦੇ ਸਾਲ",
+                "register_button": "ਰਜਿਸਟਰ ਕਰੋ",
+                "have_account": "ਕੀ ਤੁਹਾਡੇ ਕੋਲ ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?",
+                "login_here": "ਇੱਥੇ ਲਾਗਿਨ ਕਰੋ",
+                "student_role": "ਵਿਦਿਆਰਥੀ",
+                "teacher_role": "ਅਧਿਆਪਕ",
+                "footer_desc": "ਔਫਲਾਈਨ ਪਹੁੰਚ ਅਤੇ ਬਹੁਭਾਸ਼ੀ ਸਹਾਇਤਾ ਵਾਲੇ ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਡਿਜੀਟਲ ਸਿਖਲਾਈ ਪਲੇਟਫਾਰਮ।",
+                "quick_links": "ਤੁਰੰਤ ਲਿੰਕ",
+                "home": "ਹੋਮ",
+                "about_us": "ਸਾਡੇ ਬਾਰੇ",
+                "courses": "ਕੋਰਸ",
+                "contact": "ਸੰਪਰਕ ਕਰੋ",
+                "contact_us": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ"
+            }
+        };
+
+        // Set active language
+        const userLanguage = localStorage.getItem('userLanguage') || 'en';
+        setActiveLanguageButton(userLanguage);
+        applyTranslations(userLanguage);
+
+        // Set active language button in navbar
+        function setActiveLanguageButton(lang) {
+            document.querySelectorAll('.language-selector button').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Apply translations to the page
+        function applyTranslations(lang) {
+            const translation = translations[lang];
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translation[key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'SELECT') {
+                        if (element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', translation[key]);
+                        } else if (element.type !== 'submit') {
+                            // Don't change the value for submit buttons
+                            element.value = translation[key];
+                        }
+                    } else {
+                        element.textContent = translation[key];
+                    }
+                }
+            });
+        }
+
+        // Navbar language selector
+        document.querySelectorAll('.language-selector button').forEach(button => {
+            button.addEventListener('click', function () {
+                const lang = this.getAttribute('data-lang');
+                localStorage.setItem('userLanguage', lang);
+                setActiveLanguageButton(lang);
+                applyTranslations(lang);
+            });
+        });
+
+        // Page Navigation
+        function showPage(pageId) {
+            // This would be implemented in your main application
+            console.log("Navigate to:", pageId);
+        }
+
+        // Registration form tabs functionality
+        document.querySelectorAll('.form-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+                // Remove active class from all tabs
+                document.querySelectorAll('.form-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+
+                // Add active class to clicked tab
+                this.classList.add('active');
+
+                // Hide all field groups
+                document.querySelectorAll('.student-fields, .teacher-fields').forEach(group => {
+                    group.classList.remove('active');
+                });
+
+                // Show the selected field group
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // Form validation and submission
+
+    </script>
+</body>
+
+</html>

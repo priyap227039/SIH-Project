@@ -1,0 +1,297 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Vocabulary Builder</title>
+{% endblock %}
+
+{% block style %}
+<style>
+  body {
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #e0f7fa;
+  }
+
+  @keyframes gradientBG {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  header {
+    background: rgba(0, 0, 50, 0.6);
+    color: #4dd0e1;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px #000;
+    border-bottom: 3px solid #4dd0e1;
+  }
+
+  .section {
+    margin: 20px auto;
+    padding: 25px;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    border: 2px solid #4dd0e1;
+    box-shadow: 0px 0px 20px rgba(77, 208, 225, 0.5);
+  }
+
+  .section h2 {
+    color: #4dd0e1;
+    text-shadow: 1px 1px 5px #000;
+  }
+
+  /* Flashcards */
+  .flashcards {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+
+  .card {
+    width: 180px;
+    height: 220px;
+    perspective: 1000px;
+    cursor: pointer;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+  }
+
+  .card:hover .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-front,
+  .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 15px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    border: 2px solid #e0f7fa;
+  }
+
+  .card-front {
+    background: #2196f3;
+    color: white;
+  }
+
+  .card-back {
+    background: #00bcd4;
+    color: white;
+    transform: rotateY(180deg);
+  }
+
+  /* Buttons & Inputs */
+  button {
+    background: #0288d1;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px #000;
+    box-shadow: 0px 0px 15px rgba(2, 136, 209, 0.8);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #0277bd;
+    box-shadow: 0px 0px 20px rgba(2, 136, 209, 1);
+    transform: scale(1.05);
+  }
+
+  .word-input,
+  select {
+    padding: 10px;
+    border: 3px solid #4dd0e1;
+    border-radius: 8px;
+    margin: 10px;
+    font-size: 16px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: #e0f7fa;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .flashcards {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block mainContent %}
+<header>🎮 Vocabulary Builder Game</header>
+
+<div class="section">
+  <h2>⚙️ Game Settings</h2>
+  <label for="difficulty">Difficulty:</label>
+  <select id="difficulty" class="word-input">
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+  <br>
+  <label for="numQuestions">Number of Questions:</label>
+  <select id="numQuestions" class="word-input">
+    <option value="2">2</option>
+    <option value="3" selected>3</option>
+    <option value="5">5</option>
+  </select>
+  <br>
+  <button onclick="startGame()">Start Game</button>
+</div>
+
+<div class="section">
+  <h2>✨ Word of the Day ✨</h2>
+  <p><b>Elated</b> - (adjective) Extremely happy and excited.<br>
+    Example: She was <i>elated</i> when she won the spelling bee.</p>
+</div>
+
+<!-- Flashcards -->
+<div class="section">
+  <h2>🃏 Flashcards</h2>
+  <div class="flashcards">
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">Aberration</div>
+        <div class="card-back">A departure from what is normal or expected</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">Candid</div>
+        <div class="card-back">Truthful and straightforward</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front">Diligent</div>
+        <div class="card-back">Showing care in one's work</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Quiz -->
+<div class="section quiz" id="quizSection" style="display:none;">
+  <h2>🎯 Quiz</h2>
+  <div id="quizContainer"></div>
+  <p id="quiz-result"></p>
+</div>
+
+<!-- Word Play -->
+<div class="section wordplay">
+  <h2>🎲 Word Play</h2>
+  <p>Unscramble the letters to find the word:</p>
+  <p><b>RDOEW</b></p>
+  <input type="text" id="word-guess" class="word-input" placeholder="Your Answer">
+  <br>
+  <button onclick="checkWord()">Submit</button>
+  <p id="word-result"></p>
+</div>
+
+<script>
+  const questions = {
+    easy: [
+      { q: "What does 'Happy' mean?", options: ["Sad", "Joyful", "Angry", "Tired"], correct: 1 },
+      { q: "What does 'Big' mean?", options: ["Small", "Large", "Tiny", "Weak"], correct: 1 },
+      { q: "What does 'Cold' mean?", options: ["Hot", "Freezing", "Warm", "Fast"], correct: 1 }
+    ],
+    medium: [
+      { q: "What does 'Eloquent' mean?", options: ["Lazy", "Fluent and persuasive", "Funny", "Quiet"], correct: 1 },
+      { q: "What does 'Frugal' mean?", options: ["Careful with money", "Generous", "Angry", "Joyful"], correct: 0 },
+      { q: "What does 'Resilient' mean?", options: ["Weak", "Rich", "Able to recover quickly", "Complaining"], correct: 2 }
+    ],
+    hard: [
+      { q: "What does 'Ubiquitous' mean?", options: ["Rare", "Everywhere", "Hidden", "Unique"], correct: 1 },
+      { q: "What does 'Ephemeral' mean?", options: ["Lasting a short time", "Eternal", "Beautiful", "Heavy"], correct: 0 },
+      { q: "What does 'Obfuscate' mean?", options: ["Clarify", "Confuse", "Explain", "Reveal"], correct: 1 }
+    ]
+  };
+
+  function startGame() {
+    const difficulty = document.getElementById("difficulty").value;
+    const numQuestions = parseInt(document.getElementById("numQuestions").value);
+    const quizContainer = document.getElementById("quizContainer");
+    quizContainer.innerHTML = "";
+    document.getElementById("quizSection").style.display = "block";
+
+    let selectedQuestions = questions[difficulty].slice(0, numQuestions);
+
+    selectedQuestions.forEach((qObj, index) => {
+      let qElem = document.createElement("div");
+      qElem.innerHTML = `<p>${index + 1}. ${qObj.q}</p>`;
+      qObj.options.forEach((opt, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, i === qObj.correct);
+        qElem.appendChild(btn);
+      });
+      quizContainer.appendChild(qElem);
+    });
+  }
+
+  function checkAnswer(button, correct) {
+    let result = document.getElementById("quiz-result");
+    if (correct) {
+      result.innerHTML = "✅ Correct! Great job!";
+      result.style.color = "#4caf50";
+    } else {
+      result.innerHTML = "❌ Wrong! Try again!";
+      result.style.color = "#e57373";
+    }
+  }
+
+  function checkWord() {
+    let answer = document.getElementById("word-guess").value.trim().toLowerCase();
+    let result = document.getElementById("word-result");
+    if (answer === "word") {
+      result.innerHTML = "🎉 Correct! You solved it!";
+      result.style.color = "#4caf50";
+    } else {
+      result.innerHTML = "❌ Wrong guess. Try again!";
+      result.style.color = "#e57373";
+    }
+  }
+</script>
+{% endblock %}

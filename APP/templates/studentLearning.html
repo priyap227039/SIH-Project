@@ -1,0 +1,749 @@
+{% extends "master.html" %}
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}
+<title>Class Content - RuralTechies</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    :root {
+        --primary: #4a6fa5;
+        --secondary: #166088;
+        --accent: #4cb5f5;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --gray: #6c757d;
+        --text: #333;
+        --radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background-color: #f4f4f4;
+        color: var(--text);
+        background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--primary);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin-left: 1.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+        color: var(--accent);
+    }
+
+    .login-btn {
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        margin-left: 1rem;
+    }
+
+    .language-selector {
+        display: flex;
+        margin-left: 1rem;
+    }
+
+    .language-selector button {
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+        padding: 0.25rem 0.5rem;
+        margin: 0 0.2rem;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: var(--transition);
+    }
+
+    .language-selector button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .language-selector button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-top: 80px;
+        min-height: calc(100vh - 180px);
+    }
+
+    /* Class Content Specific Styles */
+    .class-content {
+        padding: 1.5rem 0;
+    }
+
+    .content-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .class-profile-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .class-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 1.5rem;
+        color: white;
+        font-size: 2rem;
+    }
+
+    .class-info h2 {
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .class-info p {
+        color: var(--gray);
+    }
+
+    .content-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--light);
+    }
+
+    /* Content Filter */
+    .content-filter {
+        display: flex;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .filter-btn {
+        padding: 0.5rem 1rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+        border: 1px solid #ddd;
+        background: white;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    /* Content Grid */
+    .content-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .content-card {
+        border: 1px solid #eee;
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .content-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+
+    .content-thumbnail {
+        height: 160px;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .content-thumbnail.video {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), #4a6fa5;
+    }
+
+    .content-thumbnail.pdf {
+        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), #dc3545;
+    }
+
+    .content-thumbnail i {
+        font-size: 3rem;
+        color: white;
+        opacity: 0.8;
+    }
+
+    .play-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.8);
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .play-btn i {
+        color: var(--primary);
+        font-size: 1.5rem;
+    }
+
+    .content-body {
+        padding: 1rem;
+    }
+
+    .content-title {
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .content-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        color: var(--gray);
+        margin-bottom: 0.5rem;
+    }
+
+    .content-description {
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        height: 60px;
+        overflow: hidden;
+    }
+
+    .content-actions {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* Video Player Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .modal-content {
+        background: white;
+        border-radius: var(--radius);
+        width: 80%;
+        max-width: 800px;
+        padding: 1.5rem;
+        position: relative;
+    }
+
+    .close-modal {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: var(--danger);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    .video-container {
+        position: relative;
+        padding-top: 56.25%;
+        /* 16:9 Aspect Ratio */
+    }
+
+    .video-container video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius);
+    }
+
+    /* PDF Viewer */
+    .pdf-viewer {
+        width: 100%;
+        height: 500px;
+        border: none;
+        border-radius: var(--radius);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--secondary);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .btn-success {
+        background-color: var(--success);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .btn-danger {
+        background-color: var(--danger);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--dark);
+        color: white;
+        padding: 2rem 0;
+        margin-top: 3rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Utility Classes */
+    .text-center {
+        text-align: center;
+    }
+
+    .text-primary {
+        color: var(--primary);
+    }
+
+    .mt-1 {
+        margin-top: 1rem;
+    }
+
+    .mt-2 {
+        margin-top: 2rem;
+    }
+
+    .mt-3 {
+        margin-top: 3rem;
+    }
+
+    .mb-1 {
+        margin-bottom: 1rem;
+    }
+
+    .mb-2 {
+        margin-bottom: 2rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 3rem;
+    }
+
+    .hide {
+        display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .navbar .container {
+            flex-direction: column;
+        }
+
+        .nav-links {
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            margin: 0.5rem;
+        }
+
+        .content-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .content-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .class-profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .class-icon {
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content {
+            flex-direction: column;
+        }
+
+        .modal-content {
+            width: 95%;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block mainContent %}
+<div class="container">
+    <div class="class-content">
+        <!-- Class Profile Header -->
+        <div class="class-profile-header">
+            <div class="class-icon">
+                <i class="fas fa-calculator"></i>
+            </div>
+            <div class="class-info">
+                <h2>Grade {{class.classTh}} {{class.subject | upper}}</h2>
+                <p>{{class.title}}</p>
+                <p><strong></strong> • <strong>{{class.leasson}} Lessons</strong> • <strong>
+                    </strong></p>
+            </div>
+        </div>
+
+        <!-- Content Header -->
+        <div class="content-header">
+            <h2>Class Content</h2>
+        </div>
+
+        <!-- Content Filter -->
+        <div class="content-filter">
+            <button class="filter-btn active" data-filter="all">All Content</button>
+            <button class="filter-btn" data-filter="video">Videos</button>
+            <button class="filter-btn" data-filter="pdf">PDFs</button>
+            <button class="filter-btn" data-filter="recent">Recently Added</button>
+            <button class="filter-btn" data-filter="popular">Most Viewed</button>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Video Content Card -->
+            <div class="content-card" data-type="video">
+                <div class="content-thumbnail video">
+                    <i class="fas fa-play-circle"></i>
+                    <div class="play-btn" data-video="intro-fractions">
+                        <i class="fas fa-play"></i>
+                    </div>
+                </div>
+                <div class="content-body">
+                    <h3 class="content-title">{{class.title}}</h3>
+                    <p class="content-description">{{class.description}}</p>
+                    <div class="content-actions">
+                        <button class="btn btn-outline btn-sm" data-video="intro-fractions"><i class="fas fa-play"></i>
+                            Play</button>
+                        <a href="{{class.video.url}}">
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i>
+                                Download</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PDF Content Card -->
+            <div class="content-card" data-type="pdf">
+                <div class="content-thumbnail pdf">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <div class="content-body">
+                    <h3 class="content-title">{{class.title}}</h3>
+                    <div class="content-meta">
+                        <span><i class="far fa-file"></i> PDF, 2.4MB</span>
+                        <span><i class="far fa-eye"></i> 98 views</span>
+                    </div>
+                    <p class="content-description">{{class.description}}</p>
+                    <div class="content-actions">
+                        <button class="btn btn-outline btn-sm" data-pdf="fractions-worksheet"><i class="fas fa-eye"></i>
+                            View</button>
+                        <a href="{{ class.filePdf.url }}" target="main">
+                            <button class="btn btn-primary btn-sm"><i class="fas fa-download"></i>
+                                Download</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Video Player Modal -->
+    <div class="modal" id="video-modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <div class="video-container">
+                <video controls id="video-player">
+                    <source src="{{class.video.url}}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            <div class="mt-2">
+                <h3 id="video-title">{{class.title}}</h3>
+                <p id="video-description">{{class.description}}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Viewer Modal -->
+    <div class="modal" id="pdf-modal">
+        <div class="modal-content">
+            <div class="close-modal">&times;</div>
+            <h3 id="pdf-title" class="mb-1">{{class.title}}</h3>
+            <iframe class="pdf-viewer" id="pdf-viewer" src="{{ class.filePdf.url }}"></iframe>
+        </div>
+    </div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Language selector
+        const langButtons = document.querySelectorAll('.language-selector button');
+        langButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                langButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                alert("Language changed to " + this.textContent);
+            });
+        });
+
+        // Content filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const contentCards = document.querySelectorAll('.content-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+
+                // Add active class to clicked button
+                this.classList.add('active');
+
+                const filter = this.getAttribute('data-filter');
+
+                // Filter content
+                contentCards.forEach(card => {
+                    if (filter === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        if (card.getAttribute('data-type') === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+
+        // Video player modal
+        const videoModal = document.getElementById('video-modal');
+        const videoPlayer = document.getElementById('video-player');
+        const videoTitle = document.getElementById('video-title');
+        const videoDescription = document.getElementById('video-description');
+        const playButtons = document.querySelectorAll('[data-video]');
+
+        playButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                videoModal.style.display = 'flex';
+                videoPlayer.play();
+            });
+        });
+
+        // PDF viewer modal
+        const pdfModal = document.getElementById('pdf-modal');
+        const pdfViewer = document.getElementById('pdf-viewer');
+        const pdfTitle = document.getElementById('pdf-title');
+        const viewButtons = document.querySelectorAll('[data-pdf]');
+
+        viewButtons.forEach(button => {
+            button.addEventListener('click', function () {
+
+
+                pdfModal.style.display = 'flex';
+            });
+        });
+
+        // Close modals
+        const closeButtons = document.querySelectorAll('.close-modal');
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', function () {
+                videoModal.style.display = 'none';
+                pdfModal.style.display = 'none';
+                videoPlayer.pause();
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function (event) {
+            if (event.target === videoModal) {
+                videoModal.style.display = 'none';
+                videoPlayer.pause();
+            }
+            if (event.target === pdfModal) {
+                pdfModal.style.display = 'none';
+            }
+        });
+    });
+</script>
+{% endblock %}

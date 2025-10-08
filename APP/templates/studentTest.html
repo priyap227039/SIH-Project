@@ -1,0 +1,539 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Section Test - RuralTechies</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    :root {
+        --primary: #4a6fa5;
+        --secondary: #166088;
+        --accent: #4cb5f5;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --gray: #6c757d;
+        --text: #333;
+        --radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        --game-bg: linear-gradient(135deg, #4a6fa5 0%, #166088 100%);
+        --test-bg: #f0f8ff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background-color: var(--test-bg);
+        color: var(--text);
+        min-height: 100vh;
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--primary);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+        background-color: rgba(74, 111, 165, 0.9);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+        color: #ffd166;
+        text-shadow: 0 0 5px rgba(255, 209, 102, 0.5);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin-left: 1.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #ffd166;
+        transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    .login-btn {
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        margin-left: 1rem;
+        transition: var(--transition);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-top: 80px;
+        min-height: calc(100vh - 180px);
+        padding: 2rem 0;
+    }
+
+    /* Page Header */
+    .page-header {
+        text-align: center;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .page-header h1 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+        color: var(--gray);
+        font-size: 1.1rem;
+    }
+
+    .lecture-info {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .info-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: var(--gray);
+    }
+
+    /* Test Interface */
+    .test-container {
+        background: white;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .test-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .test-title {
+        font-size: 1.5rem;
+        color: var(--primary);
+    }
+
+    .test-timer {
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        font-weight: bold;
+    }
+
+    .question-container {
+        margin-bottom: 2rem;
+    }
+
+    .question-number {
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+        color: var(--gray);
+    }
+
+    .question-text {
+        font-size: 1.1rem;
+        margin-bottom: 1rem;
+        font-weight: 500;
+    }
+
+    .options-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .option-item {
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .option-item:hover {
+        border-color: var(--accent);
+        background: #f8fcff;
+    }
+
+    .option-item.selected {
+        border-color: var(--accent);
+        background: #e8f4ff;
+    }
+
+    .option-marker {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid #ddd;
+        margin-right: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+    }
+
+    .option-item.selected .option-marker {
+        border-color: var(--accent);
+        background: var(--accent);
+        color: white;
+    }
+
+    .test-navigation {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 2rem;
+    }
+
+    .nav-btn {
+        padding: 0.8rem 1.5rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .nav-btn:hover {
+        background: var(--secondary);
+    }
+
+    .nav-btn:disabled {
+        background: var(--gray);
+        cursor: not-allowed;
+    }
+
+    .submit-test-btn {
+        background: var(--success);
+    }
+
+    .submit-test-btn:hover {
+        background: #218838;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--dark);
+        color: white;
+        padding: 2rem 0;
+        margin-top: 3rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .test-header {
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .test-navigation {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-btn {
+            width: 100%;
+        }
+
+        .results-actions {
+            flex-direction: column;
+        }
+
+        .lecture-info {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block mainContent %}
+<div class="container">
+    <div class="page-header">
+        <h1>Section Test: Introduction to Photosynthesis</h1>
+        <p>Test your understanding of the lecture material</p>
+        <div class="lecture-info">
+            <div class="info-item">
+                <i class="fas fa-book"></i>
+                <span>Biology 101: Plant Sciences</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <span>Lecture Date: October 15, 2023</span>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-chalkboard-teacher"></i>
+                <span>Instructor: Dr. Jane Smith</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Interface -->
+    <div class="test-container" id="test-container">
+        <div class="test-header">
+            <div class="test-title">Section Test : {{q.subject}}</div>
+            <div class="test-timer" id="test-timer">15:00</div>
+        </div>
+        <form action="{% url 'APP:calculateTestResult' %}" method="post">
+            {% csrf_token %}
+            {% for q in questions %}
+            <hr>
+            <div class="question-container" id="question-container">
+                <!-- <div class="question-number">Question ${currentQuestionIndex + 1} of ${sectionTestQuestions.length}
+                    </div> -->
+                <div class="question-text">{{q.question}}</div>
+                <input type="hidden" name="qno {{q.testQuestionsId}}" value="{{q.testQuestionsId}}">
+                <div class="options-container">
+                    <label class="option-item" for="A{{q.testQuestionsId}}">
+                        <div class="options"> <input type="radio" id="A{{q.testQuestionsId}}"
+                                name="q{{q.testQuestionsId}}" value="A"> {{q.optionA}} </div>
+                    </label>
+                    <label class="option-item" for="B{{q.testQuestionsId}}">
+                        <div class="options"> <input type="radio" id="B{{q.testQuestionsId}}"
+                                name="q{{q.testQuestionsId}}" value="B"> {{q.optionB}} </div>
+                    </label>
+                    <label class="option-item" for="C{{q.testQuestionsId}}">
+                        <div class="options"> <input type="radio" id="C{{q.testQuestionsId}}"
+                                name="q{{q.testQuestionsId}}" value="C"> {{q.optionC}} </div>
+                    </label>
+                    <label class="option-item" for="D{{q.testQuestionsId}}">
+                        <div class="options"> <input type="radio" id="D{{q.testQuestionsId}}"
+                                name="q{{q.testQuestionsId}}" value="D"> {{q.optionD}} </div>
+                    </label>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="test-navigation">
+                <button class="nav-btn submit-test-btn">Submit Test</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // DOM Elements
+    const resultsContainerEl = document.getElementById('results-container');
+    const testTimerEl = document.getElementById('test-timer');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const resultsScoreEl = document.getElementById('results-score');
+    const correctAnswersEl = document.getElementById('correct-answers');
+    const incorrectAnswersEl = document.getElementById('incorrect-answers');
+    const unansweredEl = document.getElementById('unanswered');
+    const resultsMessageEl = document.getElementById('results-message');
+    const reviewBtn = document.getElementById('review-btn');
+    const retryBtn = document.getElementById('retry-btn');
+    const backBtn = document.getElementById('back-btn');
+
+    // Test state variables
+    let userAnswers = [];
+    let currentQuestionIndex = 0;
+    let timerInterval = null;
+    let timeLeft = 15 * 60; // 15 minutes in seconds
+
+    // Initialize the test
+    function initTest() {
+        userAnswers = new Array(sectionTestQuestions.length).fill(null);
+
+        // Start the timer
+        startTimer();
+
+        // Show first question
+        currentQuestionIndex = 0;
+        showQuestion();
+        updateNavigationButtons();
+    }
+
+    // Start the timer
+    function startTimer() {
+        // Clear any existing timer
+        if (timerInterval) {
+            clearInterval(timerInterval);
+        }
+
+        // Update timer immediately
+        updateTimerDisplay();
+
+        // Set interval to update timer every second
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+
+            // If time is up, submit the test
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            }
+        }, 1000);
+    }
+
+    // Update timer display
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        testTimerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+        // Change color when time is running out
+        if (timeLeft < 60) {
+            testTimerEl.style.background = 'var(--danger)';
+        }
+    }
+
+    function submitTest() {
+        // Clear the timer
+        clearInterval(timerInterval);
+
+        // Calculate score
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let unansweredCount = 0;
+
+        userAnswers.forEach((answer, index) => {
+            if (answer === null) {
+                unansweredCount++;
+            } else if (answer === sectionTestQuestions[index].answer) {
+                correctCount++;
+            } else {
+                incorrectCount++;
+            }
+        });
+
+        // Display results
+        resultsScoreEl.textContent = `${correctCount}/${sectionTestQuestions.length}`;
+        correctAnswersEl.textContent = correctCount;
+        incorrectAnswersEl.textContent = incorrectCount;
+        unansweredEl.textContent = unansweredCount;
+
+        // Set results message based on performance
+        const percentage = (correctCount / sectionTestQuestions.length) * 100;
+        if (percentage >= 80) {
+            resultsMessageEl.textContent = "Excellent! You have a strong understanding of this section.";
+        } else if (percentage >= 60) {
+            resultsMessageEl.textContent = "Good job! You understand the main concepts.";
+        } else if (percentage >= 40) {
+            resultsMessageEl.textContent = "You're getting there! Review the lecture materials again.";
+        } else {
+            resultsMessageEl.textContent = "You need to study this section more carefully.";
+        }
+
+        // Show results, hide test
+        testContainerEl.style.display = 'none';
+        resultsContainerEl.style.display = 'block';
+    }
+
+</script>
+{% endblock %}

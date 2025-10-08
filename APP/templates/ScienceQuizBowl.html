@@ -1,0 +1,1063 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Science Quiz Bowl - RuralTechies</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    :root {
+        --primary: #4a6fa5;
+        --secondary: #166088;
+        --accent: #4cb5f5;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --gray: #6c757d;
+        --text: #333;
+        --radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+        --game-bg: linear-gradient(135deg, #4a6fa5 0%, #166088 100%);
+        --game-border: 3px solid #ffd166;
+        --game-glow: 0 0 15px rgba(255, 209, 102, 0.7);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background-color: #f4f4f4;
+        color: var(--text);
+        background: var(--game-bg);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="none" stroke="white" stroke-width="2"/><text x="50" y="55" font-size="20" text-anchor="middle" fill="white">?</text></svg>');
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--primary);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+        background-color: rgba(74, 111, 165, 0.9);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(10px);
+    }
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+        color: #ffd166;
+        text-shadow: 0 0 5px rgba(255, 209, 102, 0.5);
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin-left: 1.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: #ffd166;
+        transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+        width: 100%;
+    }
+
+    .login-btn {
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        margin-left: 1rem;
+        transition: var(--transition);
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .language-selector {
+        display: flex;
+        margin-left: 1rem;
+    }
+
+    .language-selector button {
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+        padding: 0.25rem 0.5rem;
+        margin: 0 0.2rem;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: var(--transition);
+    }
+
+    .language-selector button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .language-selector button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-top: 80px;
+        min-height: calc(100vh - 180px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0;
+    }
+
+    /* Quiz Specific Styles */
+    .quiz-container {
+        background: white;
+        padding: 2rem;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(74, 111, 165, 0.3);
+        width: 100%;
+        max-width: 700px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border: var(--game-border);
+    }
+
+    .quiz-container::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 5px;
+        background: linear-gradient(90deg, #4a6fa5, #4cb5f5, #ffd166, #4cb5f5, #4a6fa5);
+        z-index: 1;
+    }
+
+    .quiz-header {
+        font-size: 2.2rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+        text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        position: relative;
+        display: inline-block;
+    }
+
+    .quiz-header::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 25%;
+        width: 50%;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* Game Settings Section */
+    #game-settings {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: left;
+    }
+
+    .settings-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .settings-group label {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+
+    .settings-group select,
+    .settings-group input {
+        padding: 0.8rem;
+        border-radius: 8px;
+        border: 2px solid #ddd;
+        font-size: 1rem;
+        transition: var(--transition);
+    }
+
+    .settings-group select:focus,
+    .settings-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(76, 181, 245, 0.3);
+        outline: none;
+    }
+
+    .settings-group input[type="number"] {
+        width: 100px;
+    }
+
+    #start-quiz-btn {
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        color: white;
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 1rem;
+        box-shadow: 0 4px 10px rgba(74, 111, 165, 0.4);
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+    }
+
+    #start-quiz-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: 0.5s;
+        z-index: -1;
+    }
+
+    #start-quiz-btn:hover::before {
+        left: 100%;
+    }
+
+    #start-quiz-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(74, 111, 165, 0.6);
+    }
+
+    /* Quiz Game Section */
+    #quiz-game {
+        display: none;
+        /* Initially hidden */
+    }
+
+    .question-card {
+        background: var(--light);
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        margin-bottom: 1.5rem;
+        min-height: 120px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-left: 5px solid var(--accent);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .question-text {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--dark);
+    }
+
+    .options-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .option-btn {
+        background: white;
+        color: var(--text);
+        padding: 1rem 1.5rem;
+        border: 2px solid #ddd;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: var(--transition);
+        text-align: left;
+        font-size: 1rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .option-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        background: var(--primary);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .option-btn:hover {
+        background-color: var(--light);
+        border-color: var(--primary);
+        transform: translateX(5px);
+    }
+
+    .option-btn:hover::before {
+        opacity: 1;
+    }
+
+    .option-btn.correct {
+        background-color: var(--success);
+        color: white;
+        border-color: var(--success);
+        animation: pulse 0.5s;
+    }
+
+    .option-btn.wrong {
+        background-color: var(--danger);
+        color: white;
+        border-color: var(--danger);
+        animation: shake 0.5s;
+    }
+
+    .next-btn {
+        margin-top: 1.5rem;
+        padding: 0.8rem 2rem;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        opacity: 0;
+        pointer-events: none;
+        box-shadow: 0 4px 10px rgba(74, 111, 165, 0.4);
+    }
+
+    .next-btn.show {
+        opacity: 1;
+        pointer-events: auto;
+        animation: bounce 1s infinite;
+    }
+
+    .next-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .score-container {
+        margin-top: 2rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--primary);
+        display: none;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        animation: fadeIn 1s;
+    }
+
+    .score-container.show {
+        display: block;
+    }
+
+    .score-stars {
+        margin: 1rem 0;
+        font-size: 2.5rem;
+        color: #ddd;
+    }
+
+    .score-stars .filled {
+        color: #ffd166;
+        text-shadow: 0 0 5px rgba(255, 209, 102, 0.5);
+    }
+
+    .restart-btn {
+        margin-top: 1rem;
+        padding: 0.8rem 2rem;
+        background: linear-gradient(to right, var(--accent), var(--primary));
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: var(--transition);
+        display: none;
+        box-shadow: 0 4px 10px rgba(76, 181, 245, 0.4);
+    }
+
+    .restart-btn.show {
+        display: inline-block;
+        animation: pulse 2s infinite;
+    }
+
+    .restart-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .progress-bar {
+        height: 8px;
+        background: #eee;
+        border-radius: 10px;
+        margin-bottom: 2rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, var(--primary), var(--accent));
+        border-radius: 10px;
+        width: 0%;
+        transition: width 0.5s ease;
+    }
+
+    .timer {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--primary);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        animation: pulse 1s infinite;
+    }
+
+    /* Animations */
+    @keyframes pulse {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    @keyframes bounce {
+
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+            transform: translateY(0);
+        }
+
+        40% {
+            transform: translateY(-10px);
+        }
+
+        60% {
+            transform: translateY(-5px);
+        }
+    }
+
+    @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        10%,
+        30%,
+        50%,
+        70%,
+        90% {
+            transform: translateX(-5px);
+        }
+
+        20%,
+        40%,
+        60%,
+        80% {
+            transform: translateX(5px);
+        }
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    /* Confetti effect */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background-color: #f00;
+        opacity: 0;
+        z-index: 10;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--dark);
+        color: white;
+        padding: 2rem 0;
+        margin-top: 3rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Media Queries */
+    @media (max-width: 768px) {
+        .quiz-header {
+            font-size: 1.8rem;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+        }
+
+        .option-btn {
+            padding: 0.8rem 1rem;
+        }
+
+        .nav-links {
+            display: none;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block mainContent %}
+<div class="container quiz-container">
+    <h1 class="quiz-header">Science Quiz Bowl</h1>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div id="game-settings">
+        <div class="settings-group">
+            <label for="quiz-type">Question Type</label>
+            <select id="quiz-type">
+                <option value="all">All Science</option>
+                <option value="Biology">Biology</option>
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+            </select>
+        </div>
+
+        <div class="settings-group">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+        </div>
+
+        <div class="settings-group">
+            <label for="num-questions">Number of Questions</label>
+            <input type="number" id="num-questions" min="1" max="10" value="5">
+        </div>
+
+        <button id="start-quiz-btn">Start Quiz</button>
+    </div>
+
+    <div id="quiz-game">
+        <div class="timer" id="timer">30</div>
+
+        <div class="question-card">
+            <div id="question-text" class="question-text">Question will appear here.</div>
+        </div>
+
+        <div id="options-container" class="options-container">
+            <!-- Options will be inserted here -->
+        </div>
+
+        <button id="next-btn" class="next-btn">Next Question</button>
+    </div>
+
+    <div id="result-page" style="display: none;">
+        <div class="score-container">
+            <h2>Quiz Complete!</h2>
+            <p>Your Score: <span id="final-score">0</span> / <span id="total-questions">0</span></p>
+            <div class="score-stars" id="score-stars">
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+                <i class="far fa-star"></i>
+            </div>
+        </div>
+        <button id="restart-btn" class="restart-btn">Play Again</button>
+    </div>
+</div>
+
+<script>
+    const allQuizQuestions = [
+        // Easy Questions
+        {
+            question: "What is the largest organ in the human body?",
+            options: ["Heart", "Brain", "Liver", "Skin"],
+            answer: "Skin",
+            difficulty: "easy",
+            type: "Biology"
+        },
+        {
+            question: "Which planet is known as the 'Red Planet'?",
+            options: ["Jupiter", "Mars", "Venus", "Saturn"],
+            answer: "Mars",
+            difficulty: "easy",
+            type: "Physics"
+        },
+        {
+            question: "What is the chemical symbol for water?",
+            options: ["O2", "H2O", "CO2", "NaCl"],
+            answer: "H2O",
+            difficulty: "easy",
+            type: "Chemistry"
+        },
+        {
+            question: "What is the process by which plants make their own food?",
+            options: ["Respiration", "Transpiration", "Photosynthesis", "Pollination"],
+            answer: "Photosynthesis",
+            difficulty: "easy",
+            type: "Biology"
+        },
+        {
+            question: "Which of the following is an example of a renewable energy source?",
+            options: ["Coal", "Natural Gas", "Solar Power", "Petroleum"],
+            answer: "Solar Power",
+            difficulty: "easy",
+            type: "Physics"
+        },
+        {
+            question: "What is the boiling point of water in Celsius?",
+            options: ["0°C", "50°C", "100°C", "200°C"],
+            answer: "100°C",
+            difficulty: "easy",
+            type: "Chemistry"
+        },
+
+        // Medium Questions
+        {
+            question: "What is the main function of red blood cells?",
+            options: ["Fighting infection", "Carrying oxygen", "Clotting blood", "Storing fat"],
+            answer: "Carrying oxygen",
+            difficulty: "medium",
+            type: "Biology"
+        },
+        {
+            question: "Which law states that for every action, there is an equal and opposite reaction?",
+            options: ["Newton's First Law", "Newton's Second Law", "Newton's Third Law", "Law of Gravity"],
+            answer: "Newton's Third Law",
+            difficulty: "medium",
+            type: "Physics"
+        },
+        {
+            question: "The pH of a neutral solution is...",
+            options: ["0", "7", "14", "10"],
+            answer: "7",
+            difficulty: "medium",
+            type: "Chemistry"
+        },
+        {
+            question: "What is the powerhouse of the cell?",
+            options: ["Nucleus", "Ribosome", "Mitochondria", "Cytoplasm"],
+            answer: "Mitochondria",
+            difficulty: "medium",
+            type: "Biology"
+        },
+        {
+            question: "Which force is responsible for keeping the moon in orbit around Earth?",
+            options: ["Electromagnetism", "Friction", "Gravity", "Tension"],
+            answer: "Gravity",
+            difficulty: "medium",
+            type: "Physics"
+        },
+        {
+            question: "What element is a diamond made of?",
+            options: ["Silicon", "Carbon", "Gold", "Iron"],
+            answer: "Carbon",
+            difficulty: "medium",
+            type: "Chemistry"
+        },
+
+        // Hard Questions
+        {
+            question: "Which of the following is an example of a cartilaginous fish?",
+            options: ["Salmon", "Tuna", "Shark", "Trout"],
+            answer: "Shark",
+            difficulty: "hard",
+            type: "Biology"
+        },
+        {
+            question: "The study of the relationship between heat, work, and energy is known as...",
+            options: ["Quantum mechanics", "Thermodynamics", "Electromagnetism", "Hydrodynamics"],
+            answer: "Thermodynamics",
+            difficulty: "hard",
+            type: "Physics"
+        },
+        {
+            question: "What is the name of the process where a solid turns directly into a gas?",
+            options: ["Condensation", "Sublimation", "Evaporation", "Deposition"],
+            answer: "Sublimation",
+            difficulty: "hard",
+            type: "Chemistry"
+        },
+        {
+            question: "Which organelle is responsible for protein synthesis?",
+            options: ["Lysosome", "Vacuole", "Ribosome", "Golgi apparatus"],
+            answer: "Ribosome",
+            difficulty: "hard",
+            type: "Biology"
+        },
+        {
+            question: "In physics, what does 'joule' measure?",
+            options: ["Power", "Force", "Energy", "Pressure"],
+            answer: "Energy",
+            difficulty: "hard",
+            type: "Physics"
+        },
+        {
+            question: "What is the most abundant element in the Earth's atmosphere?",
+            options: ["Oxygen", "Carbon Dioxide", "Argon", "Nitrogen"],
+            answer: "Nitrogen",
+            difficulty: "hard",
+            type: "Chemistry"
+        }
+    ];
+
+    const questionEl = document.getElementById('question-text');
+    const optionsEl = document.getElementById('options-container');
+    const nextBtn = document.getElementById('next-btn');
+    const restartBtn = document.getElementById('restart-btn');
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+    const finalScoreEl = document.getElementById('final-score');
+    const totalQuestionsEl = document.getElementById('total-questions');
+    const quizGameEl = document.getElementById('quiz-game');
+    const resultPageEl = document.getElementById('result-page');
+    const gameSettingsEl = document.getElementById('game-settings');
+    const quizTypeSelect = document.getElementById('quiz-type');
+    const difficultySelect = document.getElementById('difficulty');
+    const numQuestionsInput = document.getElementById('num-questions');
+    const progressFillEl = document.getElementById('progress-fill');
+    const timerEl = document.getElementById('timer');
+    const scoreStarsEl = document.getElementById('score-stars');
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let currentQuizQuestions = [];
+    let timerInterval;
+    let timeLeft = 30;
+
+    function getRandomQuestions(questions, count) {
+        const shuffled = questions.sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, count);
+    }
+
+    function startQuiz() {
+        // Get user selections
+        const selectedType = quizTypeSelect.value;
+        const selectedDifficulty = difficultySelect.value;
+        const numQuestions = parseInt(numQuestionsInput.value, 10);
+
+        // Filter questions based on selection
+        let filteredQuestions = allQuizQuestions.filter(q => {
+            const typeMatch = selectedType === 'all' || q.type === selectedType;
+            const difficultyMatch = q.difficulty === selectedDifficulty;
+            return typeMatch && difficultyMatch;
+        });
+
+        // Handle case where not enough questions are available
+        if (filteredQuestions.length < numQuestions) {
+            alert(`Not enough ${selectedDifficulty} level questions for ${selectedType} type. Please select a lower number of questions.`);
+            return;
+        }
+
+        currentQuizQuestions = getRandomQuestions(filteredQuestions, numQuestions);
+
+        // Hide settings and show quiz game
+        gameSettingsEl.style.display = 'none';
+        quizGameEl.style.display = 'block';
+        resultPageEl.style.display = 'none';
+
+        // Set initial state
+        currentQuestionIndex = 0;
+        score = 0;
+        totalQuestionsEl.textContent = currentQuizQuestions.length;
+
+        showQuestion();
+    }
+
+    function showQuestion() {
+        resetState();
+        updateProgressBar();
+        startTimer();
+
+        let currentQuestion = currentQuizQuestions[currentQuestionIndex];
+        questionEl.textContent = `Q${currentQuestionIndex + 1}. ${currentQuestion.question}`;
+
+        currentQuestion.options.forEach(option => {
+            const button = document.createElement('button');
+            button.textContent = option;
+            button.classList.add('option-btn');
+            optionsEl.appendChild(button);
+
+            if (option === currentQuestion.answer) {
+                button.dataset.isCorrect = true;
+            }
+            button.addEventListener('click', selectAnswer);
+        });
+    }
+
+    function resetState() {
+        nextBtn.classList.remove('show');
+        while (optionsEl.firstChild) {
+            optionsEl.removeChild(optionsEl.firstChild);
+        }
+        clearInterval(timerInterval);
+        timeLeft = 30;
+        timerEl.textContent = timeLeft;
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timeLeft = 30;
+        timerEl.textContent = timeLeft;
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerEl.textContent = timeLeft;
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                handleTimeUp();
+            }
+        }, 1000);
+    }
+
+    function handleTimeUp() {
+        Array.from(optionsEl.children).forEach(button => {
+            if (button.dataset.isCorrect === "true") {
+                button.classList.add('correct');
+            }
+            button.disabled = true;
+        });
+
+        nextBtn.classList.add('show');
+    }
+
+    function selectAnswer(e) {
+        clearInterval(timerInterval);
+
+        const selectedBtn = e.target;
+        const isCorrect = selectedBtn.dataset.isCorrect === "true";
+
+        if (isCorrect) {
+            selectedBtn.classList.add('correct');
+            score++;
+            createConfetti();
+        } else {
+            selectedBtn.classList.add('wrong');
+        }
+
+        Array.from(optionsEl.children).forEach(button => {
+            if (button.dataset.isCorrect === "true") {
+                button.classList.add('correct');
+            }
+            button.disabled = true;
+        });
+
+        nextBtn.classList.add('show');
+    }
+
+    function updateProgressBar() {
+        const progress = ((currentQuestionIndex) / currentQuizQuestions.length) * 100;
+        progressFillEl.style.width = `${progress}%`;
+    }
+
+    function handleNextButton() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuizQuestions.length) {
+            showQuestion();
+        } else {
+            showScore();
+        }
+    }
+
+    function showScore() {
+        quizGameEl.style.display = 'none';
+        resultPageEl.style.display = 'block';
+        finalScoreEl.textContent = score;
+
+        // Calculate stars based on performance
+        const percentage = (score / currentQuizQuestions.length) * 100;
+        const stars = Math.ceil(percentage / 20);
+
+        let starsHTML = '';
+        for (let i = 0; i < 5; i++) {
+            if (i < stars) {
+                starsHTML += '<i class="fas fa-star filled"></i>';
+            } else {
+                starsHTML += '<i class="far fa-star"></i>';
+            }
+        }
+
+        scoreStarsEl.innerHTML = starsHTML;
+
+        if (percentage >= 80) {
+            createConfetti();
+        }
+    }
+
+    function createConfetti() {
+        const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff'];
+        const container = document.querySelector('.quiz-container');
+
+        for (let i = 0; i < 50; i++) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = Math.random() * 10 + 5 + 'px';
+            container.appendChild(confetti);
+
+            const animationDuration = Math.random() * 2 + 1 + 's';
+
+            confetti.animate([
+                {
+                    top: '-10px',
+                    opacity: 1,
+                    transform: 'rotate(0deg)'
+                },
+                {
+                    top: '100%',
+                    opacity: 0,
+                    transform: 'rotate(720deg)'
+                }
+            ], {
+                duration: Math.random() * 2000 + 1000,
+                easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+            });
+
+            setTimeout(() => {
+                confetti.remove();
+            }, 3000);
+        }
+    }
+
+    function restartGame() {
+        gameSettingsEl.style.display = 'flex';
+        quizGameEl.style.display = 'none';
+        resultPageEl.style.display = 'none';
+        progressFillEl.style.width = '0%';
+    }
+
+    startQuizBtn.addEventListener('click', startQuiz);
+    nextBtn.addEventListener('click', handleNextButton);
+    restartBtn.addEventListener('click', restartGame);
+
+    // Initial setup - show game settings
+    gameSettingsEl.style.display = 'flex';
+    quizGameEl.style.display = 'none';
+    resultPageEl.style.display = 'none';
+</script>
+{% endblock %} 

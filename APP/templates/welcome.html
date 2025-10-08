@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RuralTechies - Digital Learning for Rural Students</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #4cb5f5;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --gray: #6c757d;
+            --text: #333;
+            --radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: var(--text);
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)),
+                url('your-image.jpg');
+            background-size: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        .navbar {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .login-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            margin-left: 1rem;
+        }
+
+        .language-selector {
+            display: flex;
+            margin-left: 1rem;
+        }
+
+        .language-selector button {
+            background: transparent;
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 0.25rem 0.5rem;
+            margin: 0 0.2rem;
+            cursor: pointer;
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        .language-selector button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .language-selector button:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+            min-height: calc(100vh - 180px);
+        }
+
+        /* Hero Section */
+        .hero {
+            color: black;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius);
+            font-family: inherit;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .mt-1 {
+            margin-top: 1rem;
+        }
+
+        .mt-2 {
+            margin-top: 2rem;
+        }
+
+        .mt-3 {
+            margin-top: 3rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 2rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+
+        .hide {
+            display: none;
+        }
+
+        /* Page Specific Styles */
+        #login-page,
+        #register-page,
+        #dashboard-page {
+            display: none;
+        }
+
+        #landing-page {
+            display: block;
+        }
+
+        /* Language Modal Styles */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .language-modal {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .language-modal h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .language-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .language-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 100px;
+        }
+
+        .language-option:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .language-option.active {
+            border-color: var(--primary);
+            background-color: rgba(74, 111, 165, 0.1);
+        }
+
+        .language-flag {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* New registration modal styles */
+        .register-modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .register-modal {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-btn:hover {
+            color: var(--dark);
+        }
+
+        .role-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .role-option {
+            padding: 1rem;
+            border-radius: var(--radius);
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .role-option.teacher {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .role-option.teacher:hover {
+            background-color: var(--secondary);
+        }
+
+        .role-option.student {
+            background-color: var(--light);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .role-option.student:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .role-option.parent {
+            background-color: var(--light);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .role-option.parent:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+
+        /* Dashboard Styles */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar .container {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links li {
+                margin: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .dashboard-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="language-modal" class="modal-backdrop">
+        <div class="language-modal">
+            <h2>Welcome to RuralTechies! Please choose your language</h2>
+            <div class="language-options">
+                <div class="language-option" data-lang="en">
+                    <div class="language-flag">🇺🇸</div>
+                    <span>English</span>
+                </div>
+                <div class="language-option" data-lang="hi">
+                    <div class="language-flag">🇮🇳</div>
+                    <span>Hindi</span>
+                </div>
+                <div class="language-option" data-lang="pa">
+                    <div class="language-flag">🇮🇳</div>
+                    <span>Punjabi</span>
+                </div>
+            </div>
+            <button id="language-confirm" class="btn btn-primary" disabled>Confirm & Continue</button>
+        </div>
+    </div>
+
+    <div id="registration-modal" class="register-modal-backdrop">
+        <div class="register-modal">
+            <span class="close-btn">&times;</span>
+            <h2 data-translate="register_as">Register As...</h2>
+            <div class="role-options">
+                <a href="#" class="role-option teacher" data-translate="teacher_role">Teacher</a>
+                <a href="#" class="role-option student" data-translate="student_role">Student</a>
+                <!-- <a href="#" class="role-option parent" data-translate="parent_role">Parent</a> -->
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>RuralTechies</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{% url 'APP:welcome' %}" onclick="showPage('landing-page')">Home</a></li>
+                <li><a href="{% url 'APP:login' %}" class="login-btn" onclick="showPage('login-page')">Login</a></li>
+                <li>
+                    <div class="language-selector">
+                        <button class="active" data-lang="en">EN</button>
+                        <button data-lang="hi">HI</button>
+                        <button data-lang="pa">PA</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div id="landing-page">
+            <section class="hero">
+                <div class="container">
+                    <h1 data-translate="hero_title">Digital Learning for Rural Students</h1>
+                    <p data-translate="hero_text">RuralTechies is an offline-first digital learning platform designed
+                        specifically for rural students with multilingual support and adaptive learning.</p>
+                    <a href="{% url 'APP:register' %}"><button class="btn btn-primary" data-translate="get_started">Get
+                            Started</button></a>
+                </div>
+            </section>
+
+            <section class="features">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 data-translate="features_title">Our Features</h2>
+                        <p data-translate="features_text">RuralTechies offers tools to enhance the learning experience
+                            for rural students</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <h3 data-translate="feature1_title">Offline Learning</h3>
+                            <p data-translate="feature1_text">Download lessons once and study without internet
+                                connection.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3 data-translate="feature2_title">Multilingual Support</h3>
+                            <p data-translate="feature2_text">Access content in multiple languages including English,
+                                Hindi, Punjabi.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 data-translate="feature3_title">Adaptive Learning</h3>
+                            <p data-translate="feature3_text">Personalized learning paths based on student performance.
+                            </p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h3 data-translate="feature4_title">Gamification</h3>
+                            <p data-translate="feature4_text">Earn badges and points to motivate learning.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-sms"></i>
+                            </div>
+                            <h3 data-translate="feature5_title">Parent Connect</h3>
+                            <p data-translate="feature5_text">Parents receive SMS/IVR updates on student progress.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3 data-translate="feature6_title">Teacher Dashboard</h3>
+                            <p data-translate="feature6_text">Comprehensive tools for teachers to manage classes and
+                                track progress.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="login-page" class="hide">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center" data-translate="login_title">Login to Your Account</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email" data-translate="email_label">Email Address</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password" data-translate="password_label">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block"
+                            data-translate="login_button">Login</button>
+                    </form>
+                    <p class="text-center mt-2">
+                        <span data-translate="no_account">Don't have an account?</span>
+                        <a href="#" onclick="showPage('register-page')" data-translate="register_here">Register here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard-page" class="hide">
+            <div class="container">
+                <h2 class="text-primary" data-translate="dashboard_title">Student Dashboard</h2>
+                <p class="mb-2" data-translate="dashboard_subtitle">Track your learning progress and access lessons</p>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3 data-translate="learning_progress">My Learning Progress</h3>
+                        <div class="progress-item">
+                            <p data-translate="progress_item1">Mathematics</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 75%"></div>
+                            </div>
+                            <p>75% Complete</p>
+                        </div>
+                        <div class="progress-item mt-2">
+                            <p data-translate="progress_item2">Science</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 40%"></div>
+                            </div>
+                            <p>40% Complete</p>
+                        </div>
+                        <button class="btn btn-primary mt-2" data-translate="continue_learning">Continue
+                            Learning</button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 data-translate="available_lessons">Available Lessons</h3>
+                        <div class="lesson-item">
+                            <p><strong data-translate="lesson1_title">Basic Fractions</strong></p>
+                            <p data-translate="lesson1_desc">Understand fractions with examples</p>
+                            <span class="badge" data-translate="math">Math</span>
+                        </div>
+                        <div class="lesson-item mt-2">
+                            <p><strong data-translate="lesson2_title">Plant Parts</strong></p>
+                            <p data-translate="lesson2_desc">Leaves, stem, root basics</p>
+                            <span class="badge" data-translate="science">Science</span>
+                        </div>
+                        <button class="btn btn-outline mt-2" data-translate="view_all_lessons">View All Lessons</button>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 data-translate="recent_activity">Recent Activity</h3>
+                        <div class="activity-item">
+                            <p data-translate="activity_none">No activity yet. Start learning to see your progress here!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p data-translate="footer_desc">Digital learning platform for rural students with offline access and
+                        multilingual support.</p>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="quick_links">Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-translate="home">Home</a></li>
+                        <li><a href="#" data-translate="about_us">About Us</a></li>
+                        <li><a href="#" data-translate="courses">Courses</a></li>
+                        <li><a href="#" data-translate="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-translate="contact_us">Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                "hero_title": "Digital Learning for Rural Students",
+                "hero_text": "RuralTechies is an offline-first digital learning platform designed specifically for rural students with multilingual support and adaptive learning.",
+                "get_started": "Get Started",
+                "features_title": "Our Features",
+                "features_text": "RuralTechies offers tools to enhance the learning experience for rural students",
+                "feature1_title": "Offline Learning",
+                "feature1_text": "Download lessons once and study without internet connection.",
+                "feature2_title": "Multilingual Support",
+                "feature2_text": "Access content in multiple languages including English, Hindi, Punjabi.",
+                "feature3_title": "Adaptive Learning",
+                "feature3_text": "Personalized learning paths based on student performance.",
+                "feature4_title": "Gamification",
+                "feature4_text": "Earn badges and points to motivate learning.",
+                "feature5_title": "Parent Connect",
+                "feature5_text": "Parents receive SMS/IVR updates on student progress.",
+                "feature6_title": "Teacher Dashboard",
+                "feature6_text": "Comprehensive tools for teachers to manage classes and track progress.",
+                "login_title": "Login to Your Account",
+                "email_label": "Email Address",
+                "password_label": "Password",
+                "no_account": "Don't have an account?",
+                "register_here": "Register here",
+                "login_button": "Login",
+                "dashboard_title": "Student Dashboard",
+                "dashboard_subtitle": "Track your learning progress and access lessons",
+                "learning_progress": "My Learning Progress",
+                "progress_item1": "Mathematics",
+                "progress_item2": "Science",
+                "continue_learning": "Continue Learning",
+                "available_lessons": "Available Lessons",
+                "lesson1_title": "Basic Fractions",
+                "lesson1_desc": "Understand fractions with examples",
+                "lesson2_title": "Plant Parts",
+                "lesson2_desc": "Leaves, stem, root basics",
+                "math": "Math",
+                "science": "Science",
+                "view_all_lessons": "View All Lessons",
+                "recent_activity": "Recent Activity",
+                "activity_none": "No activity yet. Start learning to see your progress here!",
+                "footer_desc": "Digital learning platform for rural students with offline access and multilingual support.",
+                "quick_links": "Quick Links",
+                "about_us": "About Us",
+                "courses": "Courses",
+                "contact": "Contact",
+                "contact_us": "Contact Us",
+                "register_as": "Register As...",
+                "teacher_role": "Teacher",
+                "student_role": "Student",
+                "parent_role": "Parent"
+            },
+            hi: {
+                "hero_title": "ग्रामीण छात्रों के लिए डिजिटल लर्निंग",
+                "hero_text": "RuralTechies एक ऑफलाइन-फर्स्ट डिजिटल लर्निंग प्लेटफॉर्म है जो विशेष रूप से ग्रामीण छात्रों के लिए बहुभाषी समर्थन और अनुकूली शिक्षण के साथ डिज़ाइन किया गया है।",
+                "get_started": "शुरू करें",
+                "features_title": "हमारी विशेषताएं",
+                "features_text": "RuralTechies ग्रामीण छात्रों के लिए सीखने के अनुभव को बढ़ाने के लिए उपकरण प्रदान करता है",
+                "feature1_title": "ऑफलाइन लर्निंग",
+                "feature1_text": "एक बार पाठ डाउनलोड करें और इंटरनेट कनेक्शन के बिना अध्ययन करें।",
+                "feature2_title": "बहुभाषी समर्थन",
+                "feature2_text": "अंग्रेजी, हिंदी, पंजाबी सहित कई भाषाओं में सामग्री तक पहुंचें।",
+                "feature3_title": "अनुकूली शिक्षण",
+                "feature3_text": "छात्र प्रदर्शन के आधार पर व्यक्तिगत शिक्षण मार्ग।",
+                "feature4_title": "गेमिफिकेशन",
+                "feature4_text": "सीखने के लिए प्रेरित करने के लिए बैज और अंक अर्जित करें।",
+                "feature5_title": "पैरेंट कनेक्ट",
+                "feature5_text": "माता-पिता को छात्र की प्रगति पर एसएमएस/आईवीआर अपडेट प्राप्त होते हैं।",
+                "feature6_title": "शिक्षक डैशबोर्ड",
+                "feature6_text": "कक्षाओं को प्रबंधित करने और प्रगति को ट्रैक करने के लिए शिक्षकों के लिए व्यापक उपकरण।",
+                "login_title": "अपने अकाउंट में लॉगिन करें",
+                "email_label": "ईमेल पता",
+                "password_label": "पासवर्ड",
+                "no_account": "खाता नहीं है?",
+                "register_here": "यहां रजिस्टर करें",
+                "login_button": "लॉगिन",
+                "dashboard_title": "छात्र डैशबोर्ड",
+                "dashboard_subtitle": "अपनी सीखने की प्रगति को ट्रैक करें और पाठों तक पहुंचें",
+                "learning_progress": "मेरी सीखने की प्रगति",
+                "progress_item1": "गणित",
+                "progress_item2": "विज्ञान",
+                "continue_learning": "सीखना जारी रखें",
+                "available_lessons": "उपलब्ध पाठ",
+                "lesson1_title": "बुनियादी अंश",
+                "lesson1_desc": "उदाहरणों के साथ अंशों को समझें",
+                "lesson2_title": "पौधे के भाग",
+                "lesson2_desc": "पत्तियां, तना, जड़ की मूल बातें",
+                "math": "गणित",
+                "science": "विज्ञान",
+                "view_all_lessons": "सभी पाठ देखें",
+                "recent_activity": "हाल की गतिविधि",
+                "activity_none": "अभी तक कोई गतिविधि नहीं। अपनी प्रगति यहाँ देखने के लिए सीखना शुरू करें!",
+                "footer_desc": "ऑफलाइन एक्सेस और बहुभाषी समर्थन के साथ ग्रामीण छात्रों के लिए डिजिटल लर्निंग प्लेटफॉर्म।",
+                "quick_links": "त्वरित लिंक",
+                "about_us": "हमारे बारे में",
+                "courses": "पाठ्यक्रम",
+                "contact": "संपर्क",
+                "contact_us": "हमसे संपर्क करें",
+                "register_as": "के रूप में रजिस्टर करें...",
+                "teacher_role": "शिक्षक",
+                "student_role": "छात्र",
+                "parent_role": "अभिभावक"
+            },
+            pa: {
+                "hero_title": "ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਡਿਜੀਟਲ ਲਰਨਿੰਗ",
+                "hero_text": "RuralTechies ਇੱਕ ਔਫਲਾਈਨ-ਫਸਰਟ ਡਿਜੀਟਲ ਲਰਨਿੰਗ ਪਲੇਟਫਾਰਮ ਹੈ ਜੋ ਖਾਸ ਕਰਕੇ ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਬਹੁਭਾਸ਼ੀ ਸਮਰਥਨ ਅਤੇ ਅਨੁਕੂਲ ਸਿੱਖਣ ਨਾਲ ਤੈਅ ਕੀਤਾ ਗਿਆ ਹੈ।",
+                "get_started": "ਸ਼ੁਰੂ ਕਰੋ",
+                "features_title": "ਸਾਡੀਆਂ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
+                "features_text": "RuralTechies ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਸਿੱਖਣ ਦੇ ਅਨੁਭਵ ਨੂੰ ਵਧਾਉਣ ਲਈ ਟੂਲ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ",
+                "feature1_title": "ਔਫਲਾਈਨ ਲਰਨਿੰਗ",
+                "feature1_text": "ਇੱਕ ਵਾਰ ਪਾਠ ਡਾਊਨਲੋਡ ਕਰੋ ਅਤੇ ਇੰਟਰਨੈਟ ਕਨੈਕਸ਼ਨ ਤੋਂ ਬਿਨਾਂ ਅਧਿਐਨ ਕਰੋ।",
+                "feature2_title": "ਬਹੁਭਾਸ਼ੀ ਸਮਰਥਨ",
+                "feature2_text": "ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ, ਪੰਜਾਬੀ ਸਮੇਤ ਕਈ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚ ਸਮੱਗਰੀ ਤੱਕ ਪਹੁੰਚ ਕਰੋ।",
+                "feature3_title": "ਅਨੁਕੂਲ ਸਿੱਖਣ",
+                "feature3_text": "ਵਿਦਿਆਰਥੀ ਦੇ ਪ੍ਰਦਰਸ਼ਨ ਦੇ ਆਧਾਰ 'ਤੇ ਨਿੱਜੀਕ੍ਰਿਤ ਸਿੱਖਣ ਦੇ ਮਾਰਗ।",
+                "feature4_title": "ਖੇਡੀਕਰਨ",
+                "feature4_text": "ਸਿੱਖਣ ਲਈ ਪ੍ਰੇਰਿਤ ਕਰਨ ਲਈ ਬੈਜ ਅਤੇ ਅੰਕ ਕਮਾਓ।",
+                "feature5_title": "ਪੇਰੈਂਟ ਕਨੈਕਟ",
+                "feature5_text": "ਮਾਪਿਆਂ ਨੂੰ ਵਿਦਿਆਰਥੀ ਦੀ ਤਰੱਕੀ 'ਤੇ ਐਸਐਮਐਸ/ਆਈਵੀਆਰ ਅਪਡੇਟ ਪ੍ਰਾਪਤ ਹੁੰਦੇ ਹਨ।",
+                "feature6_title": "ਅਧਿਆਪਕ ਡੈਸ਼ਬੋਰਡ",
+                "feature6_text": "ਕਲਾਸਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਅਤੇ ਤਰੱਕੀ ਨੂੰ ਟਰੈਕ ਕਰਨ ਲਈ ਅਧਿਆਪਕਾਂ ਲਈ ਵਿਆਪਕ ਟੂਲ।",
+                "login_title": "ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਲੌਗ ਇਨ ਕਰੋ",
+                "email_label": "ਈਮੇਲ ਪਤਾ",
+                "password_label": "ਪਾਸਵਰਡ",
+                "no_account": "ਖਾਤਾ ਨਹੀਂ ਹੈ?",
+                "register_here": "ਇੱਥੇ ਰਜਿਸਟਰ ਕਰੋ",
+                "login_button": "ਲਾਗਿਨ",
+                "dashboard_title": "ਵਿਦਿਆਰਥੀ ਡੈਸ਼ਬੋਰਡ",
+                "dashboard_subtitle": "ਆਪਣੀ ਸਿੱਖਣ ਦੀ ਤਰੱਕੀ ਨੂੰ ਟਰੈਕ ਕਰੋ ਅਤੇ ਪਾਠਾਂ ਤੱਕ ਪਹੁੰਚ ਕਰੋ",
+                "learning_progress": "ਮੇਰੀ ਸਿੱਖਣ ਦੀ ਤਰੱਕੀ",
+                "progress_item1": "ਗਣਿਤ",
+                "progress_item2": "ਵਿਗਿਆਨ",
+                "continue_learning": "ਸਿੱਖਣਾ ਜਾਰੀ ਰੱਖੋ",
+                "available_lessons": "ਉਪਲਬਧ ਪਾਠ",
+                "lesson1_title": "ਬੁਨਿਆਦੀ ਭਿੰਨਾਂ",
+                "lesson1_desc": "ਉਦਾਹਰਣਾਂ ਨਾਲ ਭਿੰਨਾਂ ਨੂੰ ਸਮਝੋ",
+                "lesson2_title": "ਪੌਦੇ ਦੇ ਹਿੱਸੇ",
+                "lesson2_desc": "ਪੱਤੇ, ਤਣਾ, ਜੜ੍ਹ ਦੀਆਂ ਮੁੱਢਲੀਆਂ ਗੱਲਾਂ",
+                "math": "ਗਣਿਤ",
+                "science": "ਵਿਗਿਆਨ",
+                "view_all_lessons": "ਸਾਰੇ ਪਾਠ ਦੇਖੋ",
+                "recent_activity": "ਤਾਜ਼ਾ ਗਤੀਵਿਧੀ",
+                "activity_none": "ਅਜੇ ਤੱਕ ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ। ਆਪਣੀ ਤਰੱਕੀ ਇੱਥੇ ਦੇਖਣ ਲਈ ਸਿੱਖਣਾ ਸ਼ੁਰੂ ਕਰੋ!",
+                "footer_desc": "ਔਫਲਾਈਨ ਪਹੁੰਚ ਅਤੇ ਬਹੁਭਾਸ਼ੀ ਸਮਰਥਨ ਵਾਲਾ ਪੇਂਡੂ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਡਿਜੀਟਲ ਲਰਨਿੰਗ ਪਲੇਟਫਾਰਮ।",
+                "quick_links": "ਤੁਰੰਤ ਲਿੰਕ",
+                "about_us": "ਸਾਡੇ ਬਾਰੇ",
+                "courses": "ਕੋਰਸ",
+                "contact": "ਸੰਪਰਕ",
+                "contact_us": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+                "register_as": "ਦੇ ਤੌਰ 'ਤੇ ਰਜਿਸਟਰ ਕਰੋ...",
+                "teacher_role": "ਅਧਿਆਪਕ",
+                "student_role": "ਵਿਦਿਆਰਥੀ",
+                "parent_role": "ਮਾਪੇ"
+            }
+        };
+
+        // Check if user has already selected a language
+        const userLanguage = localStorage.getItem('userLanguage') || 'en';
+        const languageModal = document.getElementById('language-modal');
+
+        // Show language modal only if no preference is saved
+        if (!localStorage.getItem('userLanguage')) {
+            languageModal.style.display = 'flex';
+        } else {
+            languageModal.style.display = 'none';
+            setActiveLanguageButton(userLanguage);
+            applyTranslations(userLanguage);
+        }
+
+        // Language selection in modal
+        let selectedLanguage = null;
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.language-option').forEach(opt => {
+                    opt.classList.remove('active');
+                });
+                this.classList.add('active');
+                selectedLanguage = this.getAttribute('data-lang');
+                document.getElementById('language-confirm').disabled = false;
+            });
+        });
+
+        // Confirm language selection
+        document.getElementById('language-confirm').addEventListener('click', function () {
+            if (selectedLanguage) {
+                localStorage.setItem('userLanguage', selectedLanguage);
+                setActiveLanguageButton(userLanguage);
+                applyTranslations(selectedLanguage);
+                languageModal.style.display = 'none';
+            }
+        });
+
+        // Navbar language selector
+        document.querySelectorAll('.language-selector button').forEach(button => {
+            button.addEventListener('click', function () {
+                const lang = this.getAttribute('data-lang');
+                localStorage.setItem('userLanguage', lang);
+                setActiveLanguageButton(lang);
+                applyTranslations(lang);
+            });
+        });
+
+        // Set active language button in navbar
+        function setActiveLanguageButton(lang) {
+            document.querySelectorAll('.language-selector button').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // Apply translations to the page
+        function applyTranslations(lang) {
+            const translation = translations[lang];
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translation[key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'SELECT') {
+                        if (element.hasAttribute('placeholder')) {
+                            element.setAttribute('placeholder', translation[key]);
+                        } else {
+                            element.value = translation[key];
+                        }
+                    } else {
+                        element.textContent = translation[key];
+                    }
+                }
+            });
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.main-content > div').forEach(page => {
+                page.classList.add('hide');
+            });
+            document.getElementById(pageId).classList.remove('hide');
+            window.scrollTo(0, 0);
+        }
+
+        // Form Submissions
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            showPage('dashboard-page');
+        });
+
+        // Simple progress bar styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .progress-bar {
+                height: 10px;
+                background: #e0e0e0;
+                border-radius: 5px;
+                overflow: hidden;
+                margin: 0.5rem 0;
+            }
+            .progress-fill {
+                height: 100%;
+                background: var(--primary);
+                border-radius: 5px;
+                transition: width 0.3s ease;
+            }
+            .badge {
+                display: inline-block;
+                padding: 0.25rem 0.5rem;
+                border-radius: 15px;
+                font-size: 0.8rem;
+                font-weight: 500;
+                background: var(--primary);
+                color: white;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // New Modal functionality for "Get Started"
+        const getStartedBtn = document.getElementById('get-started-btn');
+        const registrationModal = document.getElementById('registration-modal');
+        const closeBtn = document.querySelector('#registration-modal .close-btn');
+
+        getStartedBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            registrationModal.style.display = 'flex';
+        });
+
+        closeBtn.addEventListener('click', function () {
+            registrationModal.style.display = 'none';
+        });
+
+        // Close modal if user clicks outside of it
+        window.addEventListener('click', function (e) {
+            if (e.target === registrationModal) {
+                registrationModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>

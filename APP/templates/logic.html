@@ -1,0 +1,303 @@
+{% extends "master.html" %}
+{% load static %}
+
+{% block title %}
+<title>Logic Puzzles Game</title>
+{% endblock %}
+
+{% block style %}
+<style>
+  body {
+    font-family: "Trebuchet MS", sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    background-size: 400% 400%;
+    animation: gradientBG 12s ease infinite;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: #e0f7fa;
+  }
+
+  @keyframes gradientBG {
+    0% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  header {
+    background: rgba(0, 0, 50, 0.6);
+    color: #4dd0e1;
+    padding: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px #000;
+    border-bottom: 3px solid #4dd0e1;
+  }
+
+  .section {
+    margin: 20px auto;
+    padding: 25px;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    border: 2px solid #4dd0e1;
+    box-shadow: 0px 0px 20px rgba(77, 208, 225, 0.5);
+  }
+
+  .section h2 {
+    color: #4dd0e1;
+    text-shadow: 1px 1px 5px #000;
+  }
+
+  button {
+    background: #0288d1;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 3px #000;
+    box-shadow: 0px 0px 15px rgba(2, 136, 209, 0.8);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #0277bd;
+    box-shadow: 0px 0px 20px rgba(2, 136, 209, 1);
+    transform: scale(1.05);
+  }
+
+  /* Updated dropdown style */
+  select {
+    padding: 10px;
+    border: 3px solid #4dd0e1;
+    border-radius: 8px;
+    margin: 10px;
+    font-size: 16px;
+    text-align: center;
+    background: #e0f7fa;
+    /* bright background */
+    color: #0f2027;
+    /* dark text */
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  select:hover {
+    background: #b2ebf2;
+  }
+
+  option {
+    background: white;
+    color: #0f2027;
+  }
+
+  #puzzleContainer p {
+    font-size: 18px;
+  }
+
+  #puzzle-result {
+    font-size: 18px;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+{% endblock %}
+
+{% block mainContent %}
+<div class="container">
+  <header>🧩 Logic Puzzles Game</header>
+  <div style="display: none;">
+    {% if user.language == "English" %}
+    <button id="curr-lang" class="en">{{request.session.language}}</button>
+    {% elif user.language == "Hindi" %}
+    <button id="curr-lang" class="hi">{{request.session.language}}</button>
+    {% else %}
+    <button id="curr-lang" class="pa">{{request.session.language}}</button>
+    {% endif %}
+  </div>
+
+  <!-- Settings -->
+  <div class="section">
+    <h2>⚙️ Puzzle Settings</h2>
+    <label for="subject">Subject:</label>
+    <select id="subject">
+      <option value="english">English</option>
+      <option value="hindi">Hindi</option>
+      <option value="math">Math</option>
+      <option value="science">Science</option>
+      <option value="logic">General Logic</option>
+    </select>
+    <br>
+    <label for="difficulty">Difficulty:</label>
+    <select id="difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <br>
+    <button onclick="startGame()">Start Game</button>
+    <button onclick="randomPuzzle()">🎲 Random Puzzle</button>
+  </div>
+
+  <!-- Puzzle Section -->
+  <div class="section" id="puzzleSection" style="display:none;">
+    <h2>🎮 Puzzle Challenge</h2>
+    <div id="puzzleContainer"></div>
+    <p id="puzzle-result"></p>
+  </div>
+</div>
+
+<script>
+  // Puzzle bank
+  const puzzles = {
+    english: {
+      easy: [
+        { q: "Which word is opposite of 'Hot'?", options: ["Warm", "Cold", "Boiling", "Heat"], correct: 1 },
+        { q: "What is the plural of 'Child'?", options: ["Childs", "Children", "Childes", "Childer"], correct: 1 },
+        { q: "Which is a vowel?", options: ["B", "E", "K", "Z"], correct: 1 }
+      ],
+      medium: [
+        { q: "Which is a synonym of 'Brave'?", options: ["Coward", "Fearless", "Weak", "Shy"], correct: 1 },
+        { q: "Fill in the blank: 'She _____ going to school.'", options: ["is", "are", "was", "were"], correct: 0 }
+      ],
+      hard: [
+        { q: "Choose the correct spelling:", options: ["Accomodate", "Acommodate", "Accommodate", "Acomodete"], correct: 2 },
+        { q: "Which is the antonym of 'Generous'?", options: ["Kind", "Selfish", "Helpful", "Caring"], correct: 1 }
+      ]
+    },
+    hindi: {
+      easy: [
+        { q: "‘पानी’ का पर्यायवाची कौन सा है?", options: ["जल", "अग्नि", "धरती", "आकाश"], correct: 0 },
+        { q: "‘आकाश’ का विलोम क्या है?", options: ["पृथ्वी", "सूर्य", "चाँद", "तारा"], correct: 0 }
+      ],
+      medium: [
+        { q: "‘सूर्य’ का विलोम क्या है?", options: ["चाँद", "रात", "अंधकार", "दिन"], correct: 2 },
+        { q: "‘खुश’ का विलोम क्या है?", options: ["मुस्कुराना", "गुस्सा", "उदास", "आनंद"], correct: 2 }
+      ],
+      hard: [
+        { q: "‘सिंह’ का पर्यायवाची कौन सा है?", options: ["शेर", "व्याघ्र", "बाघ", "सब"], correct: 3 },
+        { q: "‘अंधकार’ का पर्यायवाची कौन सा है?", options: ["प्रकाश", "तम", "रोशनी", "चाँद"], correct: 1 }
+      ]
+    },
+    math: {
+      easy: [
+        { q: "What is 12 + 8?", options: ["18", "20", "21", "22"], correct: 1 },
+        { q: "What is 7 × 5?", options: ["30", "35", "25", "45"], correct: 1 },
+        { q: "What is 15 - 9?", options: ["5", "6", "7", "8"], correct: 1 }
+      ],
+      medium: [
+        { q: "What is 15 × 2?", options: ["20", "25", "30", "35"], correct: 2 },
+        { q: "What is (20 ÷ 5) + 3?", options: ["6", "7", "8", "9"], correct: 2 }
+      ],
+      hard: [
+        { q: "Solve: (25 ÷ 5) + (12 ÷ 3)", options: ["11", "10", "9", "8"], correct: 0 },
+        { q: "Solve: 2² + 3²", options: ["9", "10", "11", "13"], correct: 2 },
+        { q: "Find the missing number: 2, 4, 8, 16, ?", options: ["20", "24", "32", "36"], correct: 2 }
+      ]
+    },
+    science: {
+      easy: [
+        { q: "Which planet is known as the Red Planet?", options: ["Mars", "Venus", "Earth", "Jupiter"], correct: 0 },
+        { q: "Humans breathe in which gas?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correct: 0 }
+      ],
+      medium: [
+        { q: "Water boils at what temperature (Celsius)?", options: ["50°C", "100°C", "150°C", "200°C"], correct: 1 },
+        { q: "Which part of the plant makes food?", options: ["Root", "Stem", "Leaf", "Flower"], correct: 2 }
+      ],
+      hard: [
+        { q: "What is the chemical symbol of Gold?", options: ["Ag", "Au", "Gd", "Go"], correct: 1 },
+        { q: "Which gas is most abundant in Earth's atmosphere?", options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"], correct: 2 }
+      ]
+    },
+    logic: {
+      easy: [
+        { q: "What has to be broken before you can use it?", options: ["Egg", "Glass", "Code", "Nut"], correct: 0 },
+        { q: "What has keys but can’t open locks?", options: ["Map", "Keyboard", "Piano", "Box"], correct: 2 },
+        { q: "What comes down but never goes up?", options: ["Rain", "Smoke", "Sun", "Ball"], correct: 0 }
+      ],
+      medium: [
+        { q: "The more of me you take, the more you leave behind. What am I?", options: ["Steps", "Time", "Sand", "Money"], correct: 0 },
+        { q: "I’m tall when I’m young, and I’m short when I’m old. What am I?", options: ["Pencil", "Tree", "Candle", "Shadow"], correct: 2 },
+        { q: "Find the odd one: 2, 4, 8, 16, 31", options: ["2", "8", "16", "31"], correct: 3 }
+      ],
+      hard: [
+        { q: "What disappears as soon as you say its name?", options: ["Silence", "Echo", "Dream", "Shadow"], correct: 0 },
+        { q: "I have cities, but no houses. I have mountains, but no trees. What am I?", options: ["Map", "Globe", "Book", "Painting"], correct: 0 },
+        { q: "If A=1, B=2, C=3... What is the sum of C+A+T?", options: ["22", "24", "26", "28"], correct: 2 }
+      ]
+    }
+  };
+
+  function startGame() {
+    const subject = document.getElementById("subject").value;
+    const difficulty = document.getElementById("difficulty").value;
+    const puzzleContainer = document.getElementById("puzzleContainer");
+    const puzzleSection = document.getElementById("puzzleSection");
+    puzzleContainer.innerHTML = "";
+    document.getElementById("puzzle-result").innerHTML = "";
+    puzzleSection.style.display = "block";
+
+    let selectedPuzzles = puzzles[subject][difficulty];
+
+    selectedPuzzles.forEach((pObj, index) => {
+      let div = document.createElement("div");
+      div.innerHTML = `<p>${index + 1}. ${pObj.q}</p>`;
+      pObj.options.forEach((opt, i) => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(i === pObj.correct);
+        div.appendChild(btn);
+      });
+      puzzleContainer.appendChild(div);
+    });
+  }
+
+  function checkAnswer(correct) {
+    let result = document.getElementById("puzzle-result");
+    if (correct) {
+      result.innerHTML = "✅ Correct!";
+      result.style.color = "#4caf50";
+    } else {
+      result.innerHTML = "❌ Wrong! Try again!";
+      result.style.color = "#e57373";
+    }
+  }
+
+  function randomPuzzle() {
+    const subjects = Object.keys(puzzles);
+    const randomSubject = subjects[Math.floor(Math.random() * subjects.length)];
+    const levels = ["easy", "medium", "hard"];
+    const randomLevel = levels[Math.floor(Math.random() * levels.length)];
+    const puzzleList = puzzles[randomSubject][randomLevel];
+    const randomPuzzle = puzzleList[Math.floor(Math.random() * puzzleList.length)];
+
+    const puzzleContainer = document.getElementById("puzzleContainer");
+    const puzzleSection = document.getElementById("puzzleSection");
+    puzzleContainer.innerHTML = "";
+    document.getElementById("puzzle-result").innerHTML = "";
+    puzzleSection.style.display = "block";
+
+    let div = document.createElement("div");
+    div.innerHTML = `<p>${randomPuzzle.q}</p>`;
+    randomPuzzle.options.forEach((opt, i) => {
+      let btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(i === randomPuzzle.correct);
+      div.appendChild(btn);
+    });
+    puzzleContainer.appendChild(div);
+  }
+</script>
+{% endblock %}

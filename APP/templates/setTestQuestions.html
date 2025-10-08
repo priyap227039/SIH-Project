@@ -1,0 +1,136 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Teacher Set-test Questions</title>
+{% endblock %}
+
+{% block style %}
+<style>
+  body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: #f4f6fa;
+  }
+
+  header {
+    background: #2b3a67;
+    padding: 15px 25px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 25px auto;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #2b3a67;
+    margin-bottom: 20px;
+  }
+
+  .card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    display: block;
+    margin: 12px 0 6px;
+    color: #2b3a67;
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 15px;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .btn {
+    background: #2b3a67;
+    color: #fff;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+
+  .btn:hover {
+    background: #1f2a4d;
+  }
+
+  .actions {
+    text-align: center;
+  }
+</style>
+{% endblock %}
+
+{% block mainContent %}
+<div class="container">
+  <h2><i class="fas fa-upload"></i> Upload Weekly Test Question</h2>
+
+  <div class="card">
+    <form id="testForm" action="{% url 'APP:setTestQuestions' %}" method="post">
+      {% csrf_token %}
+
+      <!-- Test Details -->
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" name="subject" placeholder="Enter Subject (e.g., Science)" required>
+
+      <label for="grade">Grade/Class</label>
+      <input type="text" id="grade" name="class" placeholder="Enter Grade (e.g., 7)" required>
+
+      <label for="grade">Lesson</label>
+      <input type="text" id="grade" name="lesson" placeholder="Enter Lesson (e.g., 2)" required>
+
+      <!-- One Question -->
+      <label for="question">MCQ Question</label>
+      <textarea id="question" name="question" placeholder="Enter your question here" required></textarea>
+
+      <label>Options</label>
+      <input type="text" name="optionA" placeholder="Option A" required>
+      <input type="text" name="optionB" placeholder="Option B" required>
+      <input type="text" name="optionC" placeholder="Option C" required>
+      <input type="text" name="optionD" placeholder="Option D" required>
+
+      <label for="answer">Correct Answer</label>
+      <select id="answer" name="currOption" required>
+        <option value="">-- Select Correct Answer --</option>
+        <option value="A">Option A</option>
+        <option value="B">Option B</option>
+        <option value="C">Option C</option>
+        <option value="D">Option D</option>
+      </select>
+
+      <div class="actions">
+        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Upload Question</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,296 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Upload Learning Content</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    body {
+        font-family: "Trebuchet MS", sans-serif;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        background-size: 400% 400%;
+        animation: gradientBG 12s ease infinite;
+        margin: 0;
+        padding: 0;
+        color: #e0f7fa;
+        text-align: center;
+    }
+
+    @keyframes gradientBG {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    header {
+        padding: 20px;
+        font-size: 28px;
+        font-weight: bold;
+        color: #4dd0e1;
+        border-bottom: 3px solid #4dd0e1;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        border: 2px solid #4dd0e1;
+        text-align: left;
+    }
+
+    select {
+        padding: 10px;
+        border-radius: 8px;
+        border: 2px solid #4dd0e1;
+        font-size: 16px;
+        margin: 15px 0;
+        width: 100%;
+        background: #e0f7fa;
+        color: #0f2027;
+        font-weight: bold;
+    }
+
+    h2 {
+        color: #4dd0e1;
+    }
+
+    label {
+        display: block;
+        margin: 8px 0 5px;
+        font-weight: bold;
+        color: #4dd0e1;
+    }
+
+    input,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 12px;
+        border: 2px solid #4dd0e1;
+        border-radius: 8px;
+        font-size: 15px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 10px;
+        background: #0288d1;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        font-weight: bold;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0px 0px 15px rgba(2, 136, 209, 0.8);
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #0277bd;
+        transform: scale(1.05);
+    }
+
+    .section-box {
+        display: none;
+        margin-top: 20px;
+        padding: 15px;
+        border-top: 2px dashed #4dd0e1;
+    }
+</style>
+{% endblock %}
+
+
+{% block mainContent %}
+<div class="container">
+    <header>📥 Admin Upload Page</header>
+    <label for="contentType">Choose Section to Upload:</label>
+    <select id="contentType">
+        <option value="">-- Select Section --</option>
+        <option value="math">Math Master Challenge</option>
+        <option value="science">Science Quiz Bowl</option>
+        <option value="vocab">Vocabulary</option>
+        <option value="logic">Logic Puzzle</option>
+    </select>
+
+    <div id="vocabSection" class="section-box">
+        <h2>📘 Upload Vocabulary</h2>
+        <label>Word:</label>
+        <input type="text" id="word">
+        <label>Meaning:</label>
+        <input type="text" id="meaning">
+        <button onclick="saveFlashcard()">Save Flashcard</button>
+
+        <h3>📝 Quiz Question</h3>
+        <label>Question:</label>
+        <textarea id="q"></textarea>
+        <input type="text" id="opt1" placeholder="Option 1">
+        <input type="text" id="opt2" placeholder="Option 2">
+        <input type="text" id="opt3" placeholder="Option 3">
+        <input type="text" id="opt4" placeholder="Option 4">
+        <label>Correct Option (1-4):</label>
+        <input type="number" id="correct" min="1" max="4">
+        <button onclick="saveQuiz()">Save Quiz Question</button>
+
+        <h3>🎲 Word Play</h3>
+        <label>Challenge:</label>
+        <textarea id="wp"></textarea>
+        <button onclick="saveWordPlay()">Save Word Play</button>
+    </div>
+
+    <div id="logicSection" class="section-box">
+        <h2>🧩 Upload Logic Puzzle</h2>
+        <label>Puzzle Question:</label>
+        <input type="text" id="logicQ">
+        <label>Options:</label>
+        <input type="text" id="lopt1" placeholder="Option 1">
+        <input type="text" id="lopt2" placeholder="Option 2">
+        <input type="text" id="lopt3" placeholder="Option 3">
+        <input type="text" id="lopt4" placeholder="Option 4">
+        <label>Correct Option (1-4):</label>
+        <input type="number" id="lcorrect" min="1" max="4">
+        <button onclick="saveLogic()">Save Puzzle</button>
+    </div>
+
+    <div id="scienceSection" class="section-box">
+        <h2>🔬 Upload Science Quiz Question</h2>
+        <label>Question:</label>
+        <textarea id="scienceQ"></textarea>
+        <label>Options:</label>
+        <input type="text" id="sopt1" placeholder="Option 1">
+        <input type="text" id="sopt2" placeholder="Option 2">
+        <input type="text" id="sopt3" placeholder="Option 3">
+        <input type="text" id="sopt4" placeholder="Option 4">
+        <label>Correct Option (1-4):</label>
+        <input type="number" id="scorrect" min="1" max="4">
+        <button onclick="saveScienceQuiz()">Save Science Question</button>
+    </div>
+
+    <div id="mathSection" class="section-box">
+        <h2>➕ Upload Math Challenge</h2>
+        <label>Problem:</label>
+        <textarea id="mathProblem"></textarea>
+        <label>Solution:</label>
+        <input type="text" id="mathSolution">
+        <label>Explanation:</label>
+        <textarea id="mathExplanation"></textarea>
+        <button onclick="saveMathChallenge()">Save Math Challenge</button>
+    </div>
+</div>
+
+<script>
+    const selectBox = document.getElementById("contentType");
+    const vocabSection = document.getElementById("vocabSection");
+    const logicSection = document.getElementById("logicSection");
+    const scienceSection = document.getElementById("scienceSection");
+    const mathSection = document.getElementById("mathSection");
+
+    selectBox.addEventListener("change", () => {
+        vocabSection.style.display = "none";
+        logicSection.style.display = "none";
+        scienceSection.style.display = "none";
+        mathSection.style.display = "none";
+
+        if (selectBox.value === "vocab") vocabSection.style.display = "block";
+        if (selectBox.value === "logic") logicSection.style.display = "block";
+        if (selectBox.value === "science") scienceSection.style.display = "block";
+        if (selectBox.value === "math") mathSection.style.display = "block";
+    });
+
+    // Save Flashcard
+    function saveFlashcard() {
+        let word = document.getElementById("word").value.trim();
+        let meaning = document.getElementById("meaning").value.trim();
+        if (!word || !meaning) return alert("⚠️ Enter both word & meaning");
+        let list = JSON.parse(localStorage.getItem("vocabFlashcards")) || [];
+        list.push({ word, meaning });
+        localStorage.setItem("vocabFlashcards", JSON.stringify(list));
+        alert("✅ Flashcard saved!");
+    }
+
+    // Save Quiz
+    function saveQuiz() {
+        let q = document.getElementById("q").value.trim();
+        let options = [
+            document.getElementById("opt1").value.trim(),
+            document.getElementById("opt2").value.trim(),
+            document.getElementById("opt3").value.trim(),
+            document.getElementById("opt4").value.trim()
+        ];
+        let correct = parseInt(document.getElementById("correct").value);
+        if (!q || options.includes("") || !correct) return alert("⚠️ Fill all quiz fields");
+        let quiz = JSON.parse(localStorage.getItem("vocabQuiz")) || [];
+        quiz.push({ q, options, correct });
+        localStorage.setItem("vocabQuiz", JSON.stringify(quiz));
+        alert("✅ Quiz saved!");
+    }
+
+    // Save Word Play
+    function saveWordPlay() {
+        let wp = document.getElementById("wp").value.trim();
+        if (!wp) return alert("⚠️ Enter word play challenge");
+        let wpList = JSON.parse(localStorage.getItem("vocabWordPlay")) || [];
+        wpList.push(wp);
+        localStorage.setItem("vocabWordPlay", JSON.stringify(wpList));
+        alert("✅ Word Play saved!");
+    }
+
+    // Save Logic Puzzle
+    function saveLogic() {
+        let q = document.getElementById("logicQ").value.trim();
+        let options = [
+            document.getElementById("lopt1").value.trim(),
+            document.getElementById("lopt2").value.trim(),
+            document.getElementById("lopt3").value.trim(),
+            document.getElementById("lopt4").value.trim()
+        ];
+        let correct = parseInt(document.getElementById("lcorrect").value);
+        if (!q || options.includes("") || !correct) return alert("⚠️ Fill all puzzle fields");
+        let puzzles = JSON.parse(localStorage.getItem("logicPuzzles")) || [];
+        puzzles.push({ q, options, correct });
+        localStorage.setItem("logicPuzzles", JSON.stringify(puzzles));
+        alert("✅ Logic Puzzle saved!");
+    }
+
+    // Save Science Quiz
+    function saveScienceQuiz() {
+        let q = document.getElementById("scienceQ").value.trim();
+        let options = [
+            document.getElementById("sopt1").value.trim(),
+            document.getElementById("sopt2").value.trim(),
+            document.getElementById("sopt3").value.trim(),
+            document.getElementById("sopt4").value.trim()
+        ];
+        let correct = parseInt(document.getElementById("scorrect").value);
+        if (!q || options.includes("") || !correct) return alert("⚠️ Fill all science quiz fields");
+        let quizzes = JSON.parse(localStorage.getItem("scienceQuizzes")) || [];
+        quizzes.push({ q, options, correct });
+        localStorage.setItem("scienceQuizzes", JSON.stringify(quizzes));
+        alert("✅ Science Quiz saved!");
+    }
+
+    // Save Math Challenge
+    function saveMathChallenge() {
+        let problem = document.getElementById("mathProblem").value.trim();
+        let solution = document.getElementById("mathSolution").value.trim();
+        let explanation = document.getElementById("mathExplanation").value.trim();
+        if (!problem || !solution || !explanation) return alert("⚠️ Fill all math challenge fields");
+        let challenges = JSON.parse(localStorage.getItem("mathChallenges")) || [];
+        challenges.push({ problem, solution, explanation });
+        localStorage.setItem("mathChallenges", JSON.stringify(challenges));
+        alert("✅ Math Challenge saved!");
+    }
+</script>
+{% endblock %}

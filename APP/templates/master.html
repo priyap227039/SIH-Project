@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %}
+    <title>RuralTechies</title>
+    {% endblock %}
+
+    {% block style %}
+
+    {% endblock %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #google_translate_element {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <div class="hideGoogleTrans" id="google_translate_element"></div>
+        {% block navbar %}
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>RuralTechies</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="{% url 'APP:welcome' %}">Home</a></li>
+                    <li><a href="{% url 'APP:logout' %}">Logout</a></li>
+                    <li>
+                        <div class="language-selector">
+                            {% if request.session.language == "Hindi" %}
+                            <button id="curr-lang" class="hi">{{request.session.language}}</button>
+                            {% elif request.session.language == "Punjabi" %}
+                            <button id="curr-lang" class="pa">{{request.session.language}}</button>
+                            {% else %}
+                            <button id="curr-lang" class="en">{{request.session.language}}</button>
+                            {% endif %}
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        {% endblock %}
+    </div>
+    <div class="main-content">
+        {% block mainContent %}
+
+        {% endblock %}
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>RuralTechies</h3>
+                    <p>Digital learning platform for rural students with offline access and multilingual support.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Street, Learning City</p>
+                    <p><i class="fas fa-phone"></i> +1 234 567 8900</p>
+                    <p><i class="fas fa-envelope"></i> info@ruraltechies.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 RuralTechies. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                { pageLanguage: 'en' },
+                'google_translate_element'
+            );
+        }
+
+        function translateTo(lang) {
+            var select = document.querySelector("select.goog-te-combo");
+            if (select) {
+                select.value = lang;
+                console.log(lang);
+                select.dispatchEvent(new Event("change"));
+            }
+        }
+        setTimeout(() => {
+            let lang = document.querySelector("#curr-lang").className;
+            translateTo(lang);
+        }, 1000);
+        function hideGoogleBar() {
+            document.querySelector(".VIpgJd-ZVi9od-ORHb").style.display = "none";
+        }
+
+    </script>
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <script src="{% static 'script.js' %}"></script>
+</body>
+
+</html>

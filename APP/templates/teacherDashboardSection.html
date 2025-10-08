@@ -1,0 +1,762 @@
+{% extends "master.html" %}
+
+
+{% block title %}
+<title>Teacher Dashboard</title>
+{% endblock %}
+
+{% block style %}
+<style>
+    :root {
+        --primary: #4a6fa5;
+        --secondary: #166088;
+        --accent: #4cb5f5;
+        --light: #f8f9fa;
+        --dark: #343a40;
+        --success: #28a745;
+        --danger: #dc3545;
+        --warning: #ffc107;
+        --gray: #6c757d;
+        --text: #333;
+        --radius: 8px;
+        --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    #upload-section {
+        display: none;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        background-color: #f4f4f4;
+        color: var(--text);
+        background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9));
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--primary);
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+    }
+
+    /* Header & Navigation */
+    .navbar {
+        background-color: var(--primary);
+        color: white;
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+    }
+
+    .logo i {
+        margin-right: 10px;
+        font-size: 1.8rem;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin-left: 1.5rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+        color: var(--accent);
+    }
+
+    .login-btn {
+        background: var(--accent);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius);
+        margin-left: 1rem;
+    }
+
+    .language-selector {
+        display: flex;
+        margin-left: 1rem;
+    }
+
+    .language-selector button {
+        background: transparent;
+        border: 1px solid #fff;
+        color: #fff;
+        padding: 0.25rem 0.5rem;
+        margin: 0 0.2rem;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: var(--transition);
+    }
+
+    .language-selector button.active {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    .language-selector button:hover {
+        background: var(--accent);
+        border-color: var(--accent);
+    }
+
+    /* Main Content */
+    .main-content {
+        margin-top: 80px;
+        min-height: calc(100vh - 180px);
+    }
+
+    /* Teacher Dashboard Specific Styles */
+    .teacher-dashboard {
+        padding: 1.5rem 0;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .teacher-profile-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: white;
+        padding: 1.5rem;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+    }
+
+    .teacher-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1.5rem;
+        border: 3px solid var(--primary);
+    }
+
+    .teacher-info h2 {
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .teacher-info p {
+        color: var(--gray);
+    }
+
+    .content-section {
+        background: white;
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.3rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--light);
+    }
+
+    /* Recent Uploads */
+    .uploads-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .upload-card {
+        border: 1px solid #eee;
+        border-radius: var(--radius);
+        padding: 1rem;
+        transition: var(--transition);
+    }
+
+    .upload-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+
+    .upload-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+    }
+
+    .upload-title {
+        font-weight: 600;
+        color: var(--dark);
+    }
+
+    .upload-date {
+        font-size: 0.8rem;
+        color: var(--gray);
+    }
+
+    .upload-details {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .upload-subject {
+        background: var(--primary);
+        color: white;
+        padding: 0.2rem 0.5rem;
+        border-radius: 15px;
+        font-size: 0.8rem;
+    }
+
+    .upload-actions {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* My Classes Section */
+    .class-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .class-card {
+        border: 1px solid #eee;
+        border-radius: var(--radius);
+        overflow: hidden;
+        transition: var(--transition);
+    }
+
+    .class-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+
+    .class-header {
+        background: var(--primary);
+        color: white;
+        padding: 1rem;
+        text-align: center;
+    }
+
+    .class-body {
+        padding: 1rem;
+    }
+
+    .class-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .class-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+    }
+
+    /* Forms */
+    .form-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ddd;
+        border-radius: var(--radius);
+        font-family: inherit;
+    }
+
+    .form-group textarea {
+        min-height: 150px;
+        resize: vertical;
+    }
+
+    .file-upload {
+        border: 2px dashed #ddd;
+        padding: 2rem;
+        text-align: center;
+        border-radius: var(--radius);
+        margin-bottom: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .file-upload:hover {
+        border-color: var(--primary);
+    }
+
+    .file-upload i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 0.8rem 1.5rem;
+        border: none;
+        border-radius: var(--radius);
+        cursor: pointer;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: white;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--secondary);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 1px solid var(--primary);
+        color: var(--primary);
+    }
+
+    .btn-outline:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .btn-success {
+        background-color: var(--success);
+        color: white;
+    }
+
+    .btn-success:hover {
+        background-color: #218838;
+    }
+
+    .btn-danger {
+        background-color: var(--danger);
+        color: white;
+    }
+
+    .btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    /* Footer */
+    .footer {
+        background: var(--dark);
+        color: white;
+        padding: 2rem 0;
+        margin-top: 3rem;
+    }
+
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        flex: 1;
+        min-width: 250px;
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-section h3 {
+        margin-bottom: 1rem;
+        color: var(--accent);
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Utility Classes */
+    .text-center {
+        text-align: center;
+    }
+
+    .text-primary {
+        color: var(--primary);
+    }
+
+    .mt-1 {
+        margin-top: 1rem;
+    }
+
+    .mt-2 {
+        margin-top: 2rem;
+    }
+
+    .mt-3 {
+        margin-top: 3rem;
+    }
+
+    .mb-1 {
+        margin-bottom: 1rem;
+    }
+
+    .mb-2 {
+        margin-bottom: 2rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 3rem;
+    }
+
+    .hide {
+        display: none;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .navbar .container {
+            flex-direction: column;
+        }
+
+        .nav-links {
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links li {
+            margin: 0.5rem;
+        }
+
+        .class-grid,
+        .uploads-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .dashboard-header .btn {
+            margin-top: 1rem;
+        }
+
+        .teacher-profile-header {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .teacher-avatar {
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+
+        .footer-content {
+            flex-direction: column;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block mainContent %}
+<div class="container">
+    <div class="teacher-dashboard">
+        <!-- Teacher Profile Header -->
+        <div class="teacher-profile-header">
+            <h1 class="teacher-avatar" style="text-align: center;align-content: center;">
+                {{ request.session.name | first}}</h1>
+            <div class="teacher-info">
+                <h2>{{ request.session.name | upper}}</h2>
+                <p>{{ user.teacherSubject }} | Experience</p>
+            </div>
+        </div>
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <h2>Teacher Dashboard</h2>
+            <button class="btn btn-primary" id="upload-toggle"><i class="fas fa-plus"></i> Upload New
+                Content</button>
+            <a href="{% url 'APP:gamificationUpload' %}" target="_blank" class="btn btn-primary">Upload
+                Gamification Questions</a>
+            <a href="{% url 'APP:setTestQuestions' %}" target="_blank" class="btn btn-primary">Upload Tests
+                Questions</a>
+        </div>
+
+        <!-- Upload New Content Section -->
+        <div class="content-section" id="upload-section">
+            <h3 class="section-title">Upload New Content</h3>
+
+            <div class="form-container">
+                <form action="{% url 'APP:uploadClasses' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="file-upload" id="file-upload-area">
+                        <input type="file" name="filePdf" id="" required>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p>PDF, PPT, DOC files</p>
+                    </div>
+
+                    <div class="file-upload" id="file-upload-area">
+                        <input type="file" name="video" id="" required>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload or drag and drop</p>
+                        <p>MP4 files </p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-title">Title</label>
+                        <input type="text" name="title" id="content-title" placeholder="Enter content title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-description">Description</label>
+                        <textarea name="description" id="content-description"
+                            placeholder="Brief description of the content" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-subject">Subject</label>
+                        <select name="subject" id="content-subject" required>
+                            <option value="">Select Subject</option>
+                            <option value="math">Mathematics</option>
+                            <option value="science">Science</option>
+                            <option value="SocialScience">SocialScience</option>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="GK">GK</option>
+                            <option value="punjabi">Punjabi</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-class">Class/Grade</label>
+                        <select name="class" id="content-class" required>
+                            <option value="">Select Class</option>
+                            <option value="1">Grade 1</option>
+                            <option value="2">Grade 2</option>
+                            <option value="3">Grade 3</option>
+                            <option value="4">Grade 5</option>
+                            <option value="5">Grade 5</option>
+                            <option value="6">Grade 6</option>
+                            <option value="7">Grade 7</option>
+                            <option value="8">Grade 8</option>
+                            <option value="9">Grade 9</option>
+                            <option value="10">Grade 10</option>
+                            <option value="11">Grade 11</option>
+                            <option value="12">Grade 12</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content-language">Language</label>
+                        <select id="content-language" name="language" required>
+                            <option value="english">English</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="punjabi">Punjabi</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Upload Content</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Uploads Section -->
+        <div class="content-section">
+            <h3 class="section-title">Recent Uploads</h3>
+
+            <div class="uploads-grid">
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <div class="upload-title">Introduction to Fractions</div>
+                        <div class="upload-date">2 days ago</div>
+                    </div>
+                    <div class="upload-details">
+                        <span>Grade 6</span>
+                        <span class="upload-subject">Mathematics</span>
+                    </div>
+                    <p>Basic concepts of fractions with visual examples and practice problems.</p>
+                    <div class="upload-actions">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                    </div>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <div class="upload-title">Plant Cell Structure</div>
+                        <div class="upload-date">4 days ago</div>
+                    </div>
+                    <div class="upload-details">
+                        <span>Grade 7</span>
+                        <span class="upload-subject">Science</span>
+                    </div>
+                    <p>Detailed explanation of plant cell organelles with labeled diagrams.</p>
+                    <div class="upload-actions">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                    </div>
+                </div>
+
+                <div class="upload-card">
+                    <div class="upload-header">
+                        <div class="upload-title">Basic Algebra Equations</div>
+                        <div class="upload-date">1 week ago</div>
+                    </div>
+                    <div class="upload-details">
+                        <span>Grade 8</span>
+                        <span class="upload-subject">Mathematics</span>
+                    </div>
+                    <p>Solving simple algebraic equations with step-by-step examples.</p>
+                    <div class="upload-actions">
+                        <button class="btn btn-outline btn-sm"><i class="fas fa-eye"></i> View</button>
+                        <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Classes Section -->
+        <div class="content-section">
+            <h3 class="section-title">My Classes</h3>
+
+            <div class="class-grid">
+                <div class="class-card">
+                    <div class="class-header">
+                        <h4>Grade 6 Mathematics</h4>
+                    </div>
+                    <div class="class-body">
+                        <div class="class-info">
+                            <span><i class="fas fa-users"></i> 18 Students</span>
+                            <span><i class="fas fa-file"></i> 12 Lessons</span>
+                        </div>
+                        <p>Basic arithmetic, introduction to algebra, and geometry fundamentals.</p>
+                        <div class="class-actions">
+                            <button class="btn btn-outline btn-sm">View Class</button>
+                            <button class="btn btn-primary btn-sm">Manage</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-header">
+                        <h4>Grade 7 Science</h4>
+                    </div>
+                    <div class="class-body">
+                        <div class="class-info">
+                            <span><i class="fas fa-users"></i> 15 Students</span>
+                            <span><i class="fas fa-file"></i> 9 Lessons</span>
+                        </div>
+                        <p>Basic biology, introduction to physics, and environmental science.</p>
+                        <div class="class-actions">
+                            <button class="btn btn-outline btn-sm">View Class</button>
+                            <button class="btn btn-primary btn-sm">Manage</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="class-card">
+                    <div class="class-header">
+                        <h4>Grade 8 Mathematics</h4>
+                    </div>
+                    <div class="class-body">
+                        <div class="class-info">
+                            <span><i class="fas fa-users"></i> 9 Students</span>
+                            <span><i class="fas fa-file"></i> 6 Lessons</span>
+                        </div>
+                        <p>Advanced algebra, geometry, and introduction to statistics.</p>
+                        <div class="class-actions">
+                            <button class="btn btn-outline btn-sm">View Class</button>
+                            <button class="btn btn-primary btn-sm">Manage</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Simple functionality for demonstration
+    document.addEventListener('DOMContentLoaded', function () {
+
+        // Toggle upload section
+        const uploadToggle = document.getElementById('upload-toggle');
+        const uploadSection = document.getElementById('upload-section');
+
+        uploadToggle.addEventListener('click', function () {
+            if (uploadSection.style.display == 'none') {
+                uploadSection.style.display = 'block';
+                uploadToggle.innerHTML = '<i class="fas fa-minus"></i> Cancel Upload';
+            } else {
+                uploadSection.style.display = 'none';
+                uploadToggle.innerHTML = '<i class="fas fa-plus"></i> Upload New Content';
+            }
+        });
+
+        // Initially hide the upload section
+        uploadSection.style.display = 'none';
+    });
+</script>
+{% endblock %}
